@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════
    STARHELA — shared site chrome behaviour
-   Header menus, active-link highlighting, install button, service worker.
+   Header menus, announcement bar, active-link highlighting, install button, service worker.
    Markup: /partials/header.html and /partials/footer.html
    ═══════════════════════════════════════════════════════ */
 (function () {
@@ -90,158 +90,6 @@
     }
   }
 
-  /* ── "You don't have an account yet" modal ──
-     Any element with data-gate="earn|upload|apply|review|learn" opens it.
-     Also available as window.StarhelaGate.open(kind).
-     Markup: /partials/gate.html                                   */
-  var gate = document.getElementById("sxGate");
-  if (gate) {
-    var KINDS = {
-      earn: {
-        loading: "Loading task…",
-        wait: "Checking the task details and your account status.",
-        emoji: "💰",
-        msg: "Kindly create your account to perform this task and start earning on StarHela.",
-        cta: "Create Account to Start Earning →",
-      },
-      upload: {
-        loading: "Preparing upload portal…",
-        wait: "Setting up your advertiser account. Just a moment.",
-        emoji: "📤",
-        msg: "Kindly create your account to upload your advert on StarHela.",
-        cta: "Create Account to Upload Ads →",
-      },
-      apply: {
-        loading: "Loading application…",
-        wait: "Checking the role and your account status.",
-        emoji: "📝",
-        msg: "Kindly create your account to apply and start getting paid on StarHela.",
-        cta: "Create Account to Apply →",
-      },
-      review: {
-        loading: "Opening review form…",
-        wait: "Checking the listing and your account status.",
-        emoji: "⭐",
-        msg: "Kindly create your account to write a review and get paid on StarHela.",
-        cta: "Create Account to Review →",
-      },
-      chat: {
-        loading: "Connecting you…",
-        wait: "Checking availability and your account status.",
-        emoji: "💬",
-        msg: "Kindly create your account to start chatting with foreigners and earn on StarHela.",
-        cta: "Create Account to Start Chatting →",
-      },
-      brief: {
-        loading: "Opening brief form…",
-        wait: "Setting up your client account. Just a moment.",
-        emoji: "✍️",
-        msg: "Kindly create your account to post your brief and get matched with writers on StarHela.",
-        cta: "Create Account to Post a Brief →",
-      },
-      learn: {
-        loading: "Opening lesson…",
-        wait: "Checking availability and your account status.",
-        emoji: "🎓",
-        msg: "Kindly create your account to book this lesson on StarHela.",
-        cta: "Create Account to Continue →",
-      },
-    };
-    var gEl = {
-      box: gate.querySelector(".sx-gate-box"),
-      spin: document.getElementById("sxGateSpin"),
-      emoji: document.getElementById("sxGateEmoji"),
-      title: document.getElementById("sxGateTitle"),
-      msg: document.getElementById("sxGateMsg"),
-      bar: document.getElementById("sxGateBar"),
-      steps: Array.prototype.slice.call(document.querySelectorAll("#sxGateSteps li")),
-      cta: document.getElementById("sxGateCta"),
-      skip: document.getElementById("sxGateSkip"),
-    };
-    var gTimer;
-    var gReturnFocus;
-    var gReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    var openGate = function (kind) {
-      var k = KINDS[kind] || KINDS.earn;
-      clearInterval(gTimer);
-      gReturnFocus = document.activeElement;
-      gEl.spin.hidden = false;
-      gEl.emoji.hidden = true;
-      gEl.cta.hidden = true;
-      gEl.skip.hidden = true;
-      gEl.bar.style.width = "0%";
-      gEl.steps.forEach(function (li) {
-        li.className = "";
-      });
-      gEl.title.textContent = k.loading;
-      gEl.msg.textContent = k.wait;
-      gEl.cta.textContent = k.cta;
-      gate.hidden = false;
-      document.documentElement.classList.add("sx-lock");
-      requestAnimationFrame(function () {
-        gate.classList.add("is-open");
-        gEl.box.focus();
-      });
-
-      var pct = 0;
-      var marks = [28, 58, 85];
-      gTimer = setInterval(function () {
-        pct = Math.min(100, pct + (gReduced ? 34 : Math.random() * 9 + 3));
-        gEl.bar.style.width = pct + "%";
-        marks.forEach(function (m, i) {
-          if (pct >= m) gEl.steps[i].className = "is-active";
-        });
-        if (pct < 100) return;
-        clearInterval(gTimer);
-        setTimeout(function () {
-          gEl.steps.forEach(function (li) {
-            li.className = "is-done";
-          });
-          gEl.spin.hidden = true;
-          gEl.emoji.hidden = false;
-          gEl.emoji.textContent = k.emoji;
-          gEl.title.textContent = "You don't have an account yet";
-          gEl.msg.textContent = k.msg;
-          gEl.cta.hidden = false;
-          gEl.skip.hidden = false;
-          gEl.cta.focus();
-        }, 340);
-      }, 110);
-    };
-
-    var closeGate = function () {
-      if (gate.hidden) return;
-      clearInterval(gTimer);
-      gate.classList.remove("is-open");
-      document.documentElement.classList.remove("sx-lock");
-      setTimeout(function () {
-        gate.hidden = true;
-      }, 220);
-      if (gReturnFocus && gReturnFocus.focus) gReturnFocus.focus();
-    };
-
-    document.addEventListener("click", function (e) {
-      var trigger = e.target.closest("[data-gate]");
-      if (trigger) {
-        e.preventDefault();
-        e.stopPropagation();
-        openGate(trigger.getAttribute("data-gate"));
-        return;
-      }
-      if (e.target === gate || e.target.closest("[data-gate-close]")) closeGate();
-    }, true);
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeGate();
-      // div/span triggers (cards) behave like buttons from the keyboard
-      if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches('[data-gate]:not(a):not(button)')) {
-        e.preventDefault();
-        openGate(e.target.getAttribute("data-gate"));
-      }
-    });
-    window.StarhelaGate = { open: openGate, close: closeGate };
-  }
-
   /* ── page loader: shown on the first page of a session only ── */
   var loader = document.getElementById("sxLoader");
   var root0 = document.documentElement;
@@ -273,8 +121,7 @@
       });
     if (!header) return;
     var buttons = header.querySelectorAll(".sx-dd-btn");
-    if (here.indexOf("/earn/") === 0 && buttons[0]) buttons[0].classList.add("is-current");
-    if (here.indexOf("/countries/") === 0 && buttons[1]) buttons[1].classList.add("is-current");
+    if (here.indexOf("/services") === 0 && buttons[0]) buttons[0].classList.add("is-current");
   }
   markCurrent();
 

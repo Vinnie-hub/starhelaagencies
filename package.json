@@ -1,18 +1,20 @@
 {
   "name": "starhela-agencies",
   "version": "1.0.0",
-  "description": "Starhela Agencies website \u2014 clean URL local dev server",
+  "description": "Starhela Agencies website: static pages built from partials and JSON data, with a clean-URL local dev server",
   "scripts": {
     "dev": "node server.js",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "build": "node scripts/build.js",
-    "build:check": "node scripts/build.js --check"
+    "build:check": "node scripts/build.js --check",
+    "images": "node scripts/images.js"
   },
   "dependencies": {
     "express": "^4.18.2"
   },
   "devDependencies": {
-    "prettier": "^3.9.4"
+    "prettier": "^3.9.4",
+    "sharp": "^0.35.6"
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "Starhela Agencies",
   "short_name": "Starhela",
-  "description": "Earn money online across Africa: chat with foreigners, review hotels, train AI and more.",
+  "description": "Starhela Agencies: websites, web apps, design, social media marketing and guidance on genuine online opportunities. From Stars to Hela.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -10,16 +10,22 @@
   "theme_color": "#0d0a24",
   "icons": [
     {
-      "src": "https://res.cloudinary.com/dovhxt8ye/image/upload/v1792674480/starhela_logo_h5wbhk.png",
+      "src": "/assets/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://res.cloudinary.com/dovhxt8ye/image/upload/v1792674480/starhela_logo_h5wbhk.png",
+      "src": "/assets/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "id": "/",
@@ -27,7 +33,6 @@
   "dir": "ltr",
   "categories": [
     "business",
-    "finance",
     "productivity"
   ]
 }

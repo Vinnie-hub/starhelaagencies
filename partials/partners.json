@@ -1,0 +1,48 @@
+{
+  "_readme": [
+    "PARTNER PLATFORMS: other platforms Starhela recommends, usually through a referral link.",
+    "Every partner shown MUST state its fees honestly and the page always shows a referral disclosure. The build stops if an enabled partner has no `fees` or no `url`.",
+    "To list a partner: fill every field, then set `enabled` to true and run `npm run build`. Entries with `enabled: false` are never shown.",
+    "`fees`: say plainly what the platform charges, for example 'Free to join' or 'Joining fee of KSh 500 (paid to the platform)'.",
+    "`earnsFrom`: say plainly how people earn there, for example 'Completing client work' or 'Tasks and referrals'.",
+    "Never promise income. The page already tells visitors to read the platform's own terms.",
+    "The disclosure text below is shown in a highlighted box at the top of the page. Keep it clear and honest."
+  ],
+  "disclosure": "Disclosure: links on this page may be referral links. If you join through one, Starhela may receive a reward from that platform. Starhela is not the platform, does not handle your money on it and cannot promise what you will earn there. Read each platform's own terms before you join.",
+  "benefits": [
+    {
+      "icon": "graduation",
+      "title": "Free guidance from Starhela",
+      "text": "If you join through a Starhela link, you get free help understanding the platform and getting started, and follow-up while you find your feet."
+    },
+    {
+      "icon": "invoice",
+      "title": "Fees explained before you commit",
+      "text": "We tell you what each platform charges and how people earn there, so there are no surprises."
+    },
+    {
+      "icon": "people",
+      "title": "Community and updates",
+      "text": "Join the Starhela WhatsApp community for updates, tips and follow-up from the team and other members."
+    }
+  ],
+  "checks": [
+    "Is it free to join, or is there a fee? Who receives it?",
+    "Do people earn from real work, or mainly from recruiting others?",
+    "Are the terms, withdrawal rules and support contacts easy to find?",
+    "Can you find independent feedback from people who have been paid?"
+  ],
+  "partners": [
+    {
+      "enabled": false,
+      "slug": "mulaearn",
+      "name": "MulaEarn",
+      "category": "Online earning platform",
+      "url": "https://mulaearn.com/c/U3lkbmV5",
+      "earnsFrom": "",
+      "fees": "",
+      "desc": "",
+      "cta": "Join MulaEarn through Starhela"
+    }
+  ]
+}

@@ -28,16 +28,17 @@ Options -MultiViews
 # RewriteCond %{HTTPS} off
 # RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L,NE]
 
-# ── Retired / misspelled URLs → Virtual Assistance ──
-RewriteRule ^earn/videos/?$ /earn/hotel-reviews [R=301,L,NE]
-RewriteRule ^earn/(spinandwin|virtual-assitance)/?$ /earn/virtual-assistance [R=301,L,NE]
+# ── Retired earning-platform URLs → relevant new pages ──
+RewriteRule ^earn(/.*)?$ /services/digital-opportunities [R=301,L,NE]
+RewriteRule ^countries(/.*)?$ / [R=301,L,NE]
+RewriteRule ^bonus/?$ / [R=301,L,NE]
 
 # ── Redirect old .html URLs to clean URLs (301 for SEO) ──
 RewriteCond %{THE_REQUEST} \s/([^.]+)\.html[\s?] [NC]
 RewriteRule ^ /%1 [R=301,L,NE]
 
 # ── Serve .html file when clean URL is requested ──
-# e.g. /earn/surveys → serves earn/surveys.html
+# e.g. /services/creative → serves services/creative.html
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.*)$ $1.html [NC,L]

@@ -1,0 +1,89 @@
+{
+  "_readme": [
+    "Content for the Join the team page (/join). Edit, then run `npm run build`.",
+    "tracks: the areas people can apply for. levels: the experience options in the application form.",
+    "Check the 'terms' wording below matches how you actually work with team members before you publish.",
+    "The page headline and intro are written directly in join.html (the hero), not here."
+  ],
+  "levels": [
+    "Beginner: I want to learn",
+    "Some experience",
+    "Experienced professional"
+  ],
+  "tracks": [
+    {
+      "icon": "code",
+      "title": "Web development",
+      "text": "Build websites and web apps for clients. HTML, CSS, JavaScript and any modern stack are welcome.",
+      "service": "technologies"
+    },
+    {
+      "icon": "palette",
+      "title": "Graphic design",
+      "text": "Create posters, logos, flyers, business cards and social media graphics.",
+      "service": "creative"
+    },
+    {
+      "icon": "megaphone",
+      "title": "Social media and marketing",
+      "text": "Manage pages, run campaigns on Facebook, TikTok and Instagram, and set up WhatsApp Business.",
+      "service": "marketing"
+    },
+    {
+      "icon": "pencil",
+      "title": "Content and writing",
+      "text": "Write captions, scripts and website copy, and plan short video content.",
+      "service": "marketing"
+    },
+    {
+      "icon": "chat",
+      "title": "Client support and sales",
+      "text": "Talk to clients, answer questions on WhatsApp and help projects move from idea to quote.",
+      "service": ""
+    },
+    {
+      "icon": "graduation",
+      "title": "Mentoring and training",
+      "text": "Experienced professionals who enjoy teaching can help guide newcomers.",
+      "service": "digital-opportunities"
+    }
+  ],
+  "mentorship": {
+    "title": "Free mentorship for anyone who wants to learn",
+    "text": "You do not need experience or a certificate. If you are interested in doing any of the activities Starhela offers, you can learn it with guidance from the team, at no cost to you.",
+    "points": [
+      "Learn by doing real, supervised tasks alongside experienced team members",
+      "A personal learning plan and honest feedback on your work",
+      "Help building a portfolio you can show to clients and employers",
+      "Updates, follow-up and support in the Starhela WhatsApp community"
+    ]
+  },
+  "terms": [
+    "There is no fee to apply or to join the mentorship.",
+    "How you are paid, and when, is agreed in writing before you start any paid work.",
+    "Paid opportunities are offered as your skills and Starhela's projects allow.",
+    "Starhela never promises income, and you should never pay anyone for a job."
+  ],
+  "faq": [
+    {
+      "q": "Do I need experience to join?",
+      "a": "No. People with experience can apply to work on client projects, and people who are interested in learning can join the free mentorship. Choose your level in the application and say what you would like to do."
+    },
+    {
+      "q": "Is there a fee to apply or for the mentorship?",
+      "a": "No. Applying and the mentorship are free. Be careful with any organisation that asks you to pay for a job."
+    },
+    {
+      "q": "Is this a job or a paid position?",
+      "a": "It depends on your experience and the projects available. Experienced professionals can be offered paid project work. Newcomers start by learning with supervised tasks, and paid opportunities come as skills and projects allow. How you are paid is always agreed in writing before work starts."
+    },
+    {
+      "q": "Can I work remotely?",
+      "a": "Yes. Starhela is fully online, so you can work from anywhere with a reliable internet connection and a phone or computer."
+    },
+    {
+      "q": "What happens after I apply?",
+      "a": "You will get a reply on WhatsApp or email to talk about your goals and where you would fit best. You are also invited to the Starhela WhatsApp community for updates and follow-up."
+    }
+  ]
+}

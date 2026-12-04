@@ -14,13 +14,19 @@
      npm run build        write partials into every page
      npm run build:check  exit 1 if any page is out of date (for CI)
 
-   Marker names:   head | seo | sprite | loader | gate | topbar | header | footer | scripts
-   The seo marker takes page="earn/chatting" and is generated from site.json "pages"
+   Marker names:   head | seo | sprite | loader | topbar | header | footer | mobilenav | fab | scripts | wa
+   Data-driven:    hero-services | service-cards | price-list | service-page | process | why | faq |
+                   portfolio | service-options        (see scripts/blocks.js)
+   The seo marker takes page="services/creative" and is generated from site.json "pages"
    (title, description, canonical, Open Graph, Twitter, JSON-LD). The same data
    also writes sitemap.xml.
    Marker options: bare word = true (fixed), key="value" (height="72").
-   Content data (links, contact details, activities, countries) lives in
-   partials/site.json, so header and footer can never drift apart.
+   Content data lives in three files so header, footer and pages can never drift apart:
+     partials/site.json       contact details, announcements, SEO copy for every page
+     partials/services.json   services, offers, prices, FAQs  (edit prices here)
+     partials/portfolio.json  portfolio projects
+     partials/team.json       the Join the team page
+     partials/partners.json   partner platforms (fees and referral disclosure required)
    ═══════════════════════════════════════════════════════ */
 
 const fs = require("fs");
@@ -30,8 +36,24 @@ const ROOT = path.join(__dirname, "..");
 const PARTIALS = path.join(ROOT, "partials");
 const CHECK = process.argv.includes("--check");
 
-const site = JSON.parse(fs.readFileSync(path.join(PARTIALS, "site.json"), "utf8"));
+const readJson = (name) => JSON.parse(fs.readFileSync(path.join(PARTIALS, name), "utf8"));
+const site = readJson("site.json");
+const servicesData = readJson("services.json");
+const portfolioData = readJson("portfolio.json");
+const teamData = readJson("team.json");
+const partnersData = readJson("partners.json");
+const imagesData = readJson("images.json"); // written by `npm run images`
 site.year = String(new Date().getFullYear());
+site.services = servicesData.services; // header and footer loop over this
+const waUrl = (text) => `${site.whatsapp}?text=${encodeURIComponent(text)}`;
+const BLOCKS = require("./blocks")({ site, services: servicesData, portfolio: portfolioData, team: teamData, partners: partnersData, images: imagesData });
+
+if (servicesData.showPrices && !servicesData.pricesReviewed) {
+  console.warn(
+    "\n  NOTE: the prices in partials/services.json are starting-point placeholders.\n" +
+      '  Check them, then set "pricesReviewed": true to silence this message.\n',
+  );
+}
 
 /* ── tiny template engine ─────────────────────────────
    {{var}}                         value from the item, then page options, then site.json
@@ -83,6 +105,7 @@ function seoBlock(key) {
     `<meta property="og:description" content="${esc(pg.description)}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${esc(image)}" />`,
+    ...(image === site.defaultImage ? ['<meta property="og:image:width" content="1200" />', '<meta property="og:image:height" content="630" />', '<meta property="og:image:type" content="image/jpeg" />'] : []),
     `<meta property="og:image:alt" content="${esc(pg.title)}" />`,
     '<meta name="twitter:card" content="summary_large_image" />',
     `<meta name="twitter:title" content="${esc(pg.title)}" />`,
@@ -102,14 +125,17 @@ function seoBlock(key) {
       url: site.siteUrl + "/",
       logo: { "@type": "ImageObject", url: site.logo },
       email: site.email,
+      slogan: site.tagline,
+      description: site.description,
+      areaServed: "Worldwide",
       contactPoint: {
         "@type": "ContactPoint",
         telephone: site.phoneHref,
         email: site.email,
         contactType: "customer service",
-        availableLanguage: ["English", "Swahili", "French"],
+        availableLanguage: ["English", "Swahili"],
       },
-      sameAs: [site.whatsapp, site.whatsappChannel],
+      sameAs: [site.whatsapp],
     });
     graph.push({
       "@type": "WebSite",
@@ -134,14 +160,36 @@ function seoBlock(key) {
   if (key !== "index") {
     webpage.breadcrumb = { "@id": url + "#breadcrumb" };
     graph.push(webpage);
+    const crumbs = [{ name: "Home", item: site.siteUrl + "/" }];
+    if (key.startsWith("services/")) crumbs.push({ name: "Services", item: site.siteUrl + "/services" });
+    crumbs.push({ name: pg.crumb || pg.title, item: url });
     graph.push({
       "@type": "BreadcrumbList",
       "@id": url + "#breadcrumb",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: site.siteUrl + "/" },
-        { "@type": "ListItem", position: 2, name: pg.crumb || pg.title, item: url },
-      ],
+      itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, ...c })),
     });
+    if (pg.type === "service") {
+      const svc = servicesData.services.find((x) => x.slug === pg.service);
+      if (!svc) throw new Error(`site.json page "${key}" points at unknown service "${pg.service}"`);
+      graph.push({
+        "@type": "Service",
+        "@id": url + "#service",
+        name: svc.name,
+        description: pg.description,
+        serviceType: svc.short,
+        url,
+        provider: { "@id": orgId },
+        areaServed: "Worldwide",
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: svc.name,
+          itemListElement: svc.offers.map((o) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: o.name, description: o.desc },
+          })),
+        },
+      });
+    }
     // the WebSite node lives on the home page; reference it by id
   } else graph.push(webpage);
 
@@ -156,6 +204,15 @@ function sitemapXml() {
     .filter((k) => !site.pages[k].noindex)
     .map((k) => `  <url>\n    <loc>${urlFor(k)}</loc>\n    <lastmod>${site.pages[k].updated}</lastmod>\n  </url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join("\n")}\n</urlset>\n`;
+}
+
+/* ── every page listed in site.json must exist (a stale sitemap entry hurts SEO) ── */
+for (const key of Object.keys(site.pages)) {
+  const file = path.join(ROOT, key === "index" ? "index.html" : key + ".html");
+  if (!fs.existsSync(file)) {
+    console.error(`site.json lists "${key}" but ${path.relative(ROOT, file)} does not exist.`);
+    process.exit(1);
+  }
 }
 
 /* ── find pages ───────────────────────────────────── */
@@ -182,7 +239,7 @@ function parseOptions(raw) {
   return opts;
 }
 
-const MARKER = /<!-- @shared:(\w+)([^>]*?)-->([\s\S]*?)<!-- @end:\1 -->/g;
+const MARKER = /<!-- @shared:([\w-]+)([^>]*?)-->([\s\S]*?)<!-- @end:\1 -->/g;
 const cache = {};
 const partial = (name) =>
   (cache[name] ||= fs.readFileSync(path.join(PARTIALS, `${name}.html`), "utf8").replace(/\r\n/g, "\n"));
@@ -190,6 +247,10 @@ const partial = (name) =>
 let changed = 0;
 let stale = 0;
 let total = 0;
+
+const SPRITE_IDS = new Set(
+  [...fs.readFileSync(path.join(PARTIALS, "sprite.html"), "utf8").matchAll(/<symbol id="icon-([\w-]+)"/g)].map((m) => m[1]),
+);
 
 for (const file of listPages()) {
   const original = fs.readFileSync(file, "utf8");
@@ -201,10 +262,28 @@ for (const file of listPages()) {
 
   let next = text.replace(MARKER, (_, name, rawOpts) => {
     const opts = parseOptions(rawOpts);
-    const body = name === "seo" ? seoBlock(opts.page) : render(partial(name), { ...site, ...opts });
+    let body;
+    if (name === "seo") body = seoBlock(opts.page);
+    else if (BLOCKS[name]) {
+      body = BLOCKS[name](opts);
+      if (!body.endsWith("\n")) body += "\n";
+    } else {
+      // plain partial; {{waHref}} is a WhatsApp link, with text="…" as the pre-filled message
+      body = render(partial(name), {
+        ...site,
+        ...opts,
+        waBase: site.whatsapp,
+        waHref: waUrl(opts.text !== undefined ? opts.text : site.waDefaultText),
+      });
+    }
     const attrs = rawOpts.trim() ? ` ${rawOpts.trim()}` : "";
     return `<!-- @shared:${name}${attrs} -->\n${body}<!-- @end:${name} -->`;
   });
+
+  // an icon name that is not in partials/sprite.html would render as an empty box
+  for (const id of new Set([...next.matchAll(/#icon-([\w-]+)/g)].map((m) => m[1]))) {
+    if (!SPRITE_IDS.has(id)) console.warn(`  WARNING: ${path.relative(ROOT, file)} uses icon "${id}", which is not in partials/sprite.html`);
+  }
 
   if (crlf) next = next.replace(/\n/g, "\r\n");
   if (next !== original) {

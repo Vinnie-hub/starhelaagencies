@@ -1,0 +1,201 @@
+{
+  "_readme": [
+    "HOW TO ADD OR EDIT A PROJECT: change an object inside `projects`, then run `npm run build` and commit.",
+    "Fields: slug (unique, lowercase), title, category (e.g. 'Website', 'Web app', 'Branding'), year, summary (1-2 sentences), details (3-5 short bullets), tags (technologies), url (live link, optional), image (screenshot URL, optional), note (small line instead of a link, optional), featured (true shows it on the home page), sample (true).",
+    "SAMPLES: projects with \"sample\": true show a 'Sample project' label. When you replace one with a real client project, add the real title, description, url and image, and delete the `sample` line (or set it to false) so the label disappears.",
+    "IMAGES: `image` can be (1) a picture name made with `npm run images` (put the original in /assets-src and add it to scripts/images.js), (2) an Unsplash photo link, or (3) a link to any other image. Use a 16:10 picture (for example 1200x750). The sample projects use Unsplash photos for now: replace them with real screenshots when the work is done. If a picture cannot load, a neutral placeholder is shown instead.",
+    "ORDER: projects appear in the order listed here."
+  ],
+  "projects": [
+    {
+      "slug": "starhela-agencies",
+      "title": "Starhela Agencies website",
+      "category": "Website",
+      "year": "2026",
+      "summary": "This website: a fast, mobile-first agency site where services are edited from one data file and turned into SEO-ready pages automatically.",
+      "details": [
+        "Plain HTML, CSS and JavaScript with no heavy framework, for quick loading",
+        "Service pages and portfolio generated from simple JSON files",
+        "Structured data, sitemap and social sharing cards generated automatically",
+        "Installable as an app (PWA) and deployed on Vercel from GitHub"
+      ],
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "SEO",
+        "PWA",
+        "Vercel"
+      ],
+      "url": "",
+      "image": "project-starhela",
+      "note": "You are viewing this project right now.",
+      "featured": true
+    },
+    {
+      "slug": "sample-business-website",
+      "title": "Professional business website",
+      "category": "Website",
+      "year": "2026",
+      "summary": "A clean, mobile-first company website with services, about, gallery and a WhatsApp enquiry button.",
+      "details": [
+        "Home, services, about and contact pages",
+        "Fast loading on mobile data",
+        "WhatsApp and contact form enquiries",
+        "Basic SEO: titles, descriptions and sitemap"
+      ],
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "SEO"
+      ],
+      "url": "",
+      "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f",
+      "note": "",
+      "featured": true,
+      "sample": true
+    },
+    {
+      "slug": "sample-online-store",
+      "title": "Online shop with WhatsApp ordering",
+      "category": "Web app",
+      "year": "2026",
+      "summary": "A product catalogue with categories and a cart that sends the order straight to WhatsApp.",
+      "details": [
+        "Product catalogue with categories and search",
+        "Cart that sends the order to WhatsApp",
+        "Simple price and stock updates",
+        "Works smoothly on phones"
+      ],
+      "tags": [
+        "JavaScript",
+        "Responsive",
+        "WhatsApp",
+        "Vercel"
+      ],
+      "url": "",
+      "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d",
+      "note": "",
+      "featured": true,
+      "sample": true
+    },
+    {
+      "slug": "sample-school-website",
+      "title": "School or organisation website",
+      "category": "Website",
+      "year": "2026",
+      "summary": "An information website for a school, church, NGO or club with news, events and contact details.",
+      "details": [
+        "News and events pages",
+        "Downloadable forms and notices",
+        "Photo gallery",
+        "Easy-to-update content"
+      ],
+      "tags": [
+        "HTML",
+        "CSS",
+        "Accessibility",
+        "SEO"
+      ],
+      "url": "",
+      "image": "https://images.unsplash.com/photo-1523240795612-9a054b0db644",
+      "note": "",
+      "featured": false,
+      "sample": true
+    },
+    {
+      "slug": "sample-booking-app",
+      "title": "Appointment booking web app",
+      "category": "Web app",
+      "year": "2026",
+      "summary": "A booking tool where customers choose a service and time, and the business receives requests instantly.",
+      "details": [
+        "Service and time selection",
+        "Booking confirmations by WhatsApp or email",
+        "Simple admin view for the business",
+        "Mobile-friendly interface"
+      ],
+      "tags": [
+        "JavaScript",
+        "Web app",
+        "Forms",
+        "Hosting"
+      ],
+      "url": "",
+      "image": "https://images.unsplash.com/photo-1506784983877-45594efa4cbe",
+      "note": "",
+      "featured": false,
+      "sample": true
+    },
+    {
+      "slug": "sample-brand-identity",
+      "title": "Logo and brand identity kit",
+      "category": "Branding",
+      "year": "2026",
+      "summary": "A logo, colour palette and fonts, delivered as a simple brand kit for web, social media and print.",
+      "details": [
+        "Logo concepts and revisions",
+        "Colour palette and font choices",
+        "Logo files for web and print",
+        "Basic usage guide"
+      ],
+      "tags": [
+        "Logo",
+        "Branding",
+        "Print-ready"
+      ],
+      "url": "",
+      "image": "https://images.unsplash.com/photo-1561070791-2526d30994b8",
+      "note": "",
+      "featured": false,
+      "sample": true
+    },
+    {
+      "slug": "sample-social-campaign",
+      "title": "Social media campaign graphics",
+      "category": "Design",
+      "year": "2026",
+      "summary": "A set of consistent post, story and cover designs for a product launch across Facebook, Instagram and TikTok.",
+      "details": [
+        "Post, story and cover designs",
+        "Consistent brand colours and fonts",
+        "Captions and hashtags",
+        "Sizes for each platform"
+      ],
+      "tags": [
+        "Social media",
+        "Graphics",
+        "Content"
+      ],
+      "url": "",
+      "image": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7",
+      "note": "",
+      "featured": false,
+      "sample": true
+    },
+    {
+      "slug": "sample-whatsapp-business",
+      "title": "WhatsApp Business setup and catalogue",
+      "category": "Marketing",
+      "year": "2026",
+      "summary": "A complete WhatsApp Business profile with a product catalogue and automated greeting, away and quick replies.",
+      "details": [
+        "Business profile and catalogue",
+        "Greeting, away and quick-reply messages",
+        "Customer labels",
+        "Short walkthrough for the owner"
+      ],
+      "tags": [
+        "WhatsApp Business",
+        "Marketing",
+        "Setup"
+      ],
+      "url": "",
+      "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c",
+      "note": "",
+      "featured": false,
+      "sample": true
+    }
+  ]
+}

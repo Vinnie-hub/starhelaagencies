@@ -1,84 +1,134 @@
-# Starhela Agencies — Online Earning Platform
+# Starhela Agencies
 
-Africa's #1 trusted online earning platform. Chat with foreigners, complete tasks, and get paid via M-Pesa, MTN, or Airtel Money.
+**STARHELA AGENCIES — FROM STARS TO HELA.**
 
-## Project Structure
+Website for Starhela Agencies. Goal: helping individuals, businesses and organisations establish, grow and manage their digital presence through reliable technology and creative solutions.
 
-```
-starhelaagencies/
-├── index.html              # Home page
-├── bonus.html              # Agent referral bonus page
-├── .htaccess               # Apache server config
-├── robots.txt              # Search engine crawler rules
-├── sitemap.xml             # XML sitemap for SEO
-├── css/
-│   ├── starhela.css        # Shared design system (unified CSS)
-│   └── chatting.css        # Legacy (deprecated)
-├── js/
-│   ├── starhela.js         # Shared JavaScript framework
-│   └── chatting.js         # Legacy (deprecated)
-├── earn/                   # 6 earning activity pages
-└── countries/              # 8 country-specific pages
-```
+| Division                       | Page                              |
+| ------------------------------ | --------------------------------- |
+| Starhela Technologies          | `/services/technologies`          |
+| Starhela Technical Support     | `/services/technical-support`     |
+| Starhela Creative              | `/services/creative`              |
+| Starhela Marketing             | `/services/marketing`             |
+| Starhela Online Visibility     | `/services/online-visibility`     |
+| Starhela Digital Opportunities | `/services/digital-opportunities` |
 
-## Design System
+Other pages: Home `/`, Services `/services`, Portfolio `/portfolio`, About `/about`, Join the team `/join`, Partner platforms `/partners`, Contact and request form `/contact`, Privacy Policy `/privacy`, Terms of Service `/terms`.
 
-All pages share a unified design system via `css/starhela.css`:
+The site is plain static HTML, CSS and JavaScript. There is no database and no paid backend. It deploys from GitHub to Vercel exactly as before.
 
-- CSS Custom Properties for consistent tokens
-- Dark/Light theme support via `data-theme` attribute
-- Mobile-first responsive design
-- Reusable components: nav, footer, hero, cards, modals, accordions
+## Updating the site (the 90% case)
 
-## JavaScript Framework
-
-`js/starhela.js` provides: theme toggle, page transitions, mobile menu, FAQ accordion, geo-detection, registration flow, scroll reveal, ripple effects.
-
-## Branding
-
-- **Name**: Starhela Agencies
-- **Colors**: Purple (#7c3aed), Green (#10b981), Gold (#f59e0b)
-- **Typography**: Sora (headings), Plus Jakarta Sans (body), JetBrains Mono (code)
-
-## Shared components (header, footer, topbar, loader, sprite)
-
-Every page gets the same site chrome from `/partials`, so there is one place to edit each piece:
-
-| Partial | What it is |
-| --- | --- |
-| `partials/head.html` | favicon, manifest, theme colour, shared fonts, `css/shared.css` |
-| `partials/sprite.html` | the SVG icon sprite (add new icons here) |
-| `partials/loader.html` | first-visit page loader |
-| `partials/topbar.html` | dismissible announcement strip (text lives in `site.json`) |
-| `partials/header.html` | navbar with the "Ways to earn" and "Countries" menus and mobile drawer |
-| `partials/footer.html` | footer with contact details and links |
-| `partials/site.json` | activities, countries, contact details, register/login URLs, announcement |
-
-Pages stay plain static HTML (no build step on Vercel/Apache). Each partial is copied into the page
-between marker comments such as `<!-- @shared:footer --> ... <!-- @end:footer -->`.
+Content lives in three JSON files in `partials/`. Edit one, then run:
 
 ```bash
-npm run build        # copy the partials into every page
-npm run build:check  # fail if any page is out of date (use in CI)
+npm run build      # regenerates every page from the partials and JSON files
+git add -A && git commit -m "Update prices" && git push
 ```
 
-Edit `partials/*` or `site.json`, then run `npm run build`. Do not edit the generated blocks inside
-the markers by hand. Styles live in `css/shared.css` and behaviour in `js/shared.js`.
-To add a new earning activity, add it to `activities` in `site.json` and rebuild.
-The in-page tabs of the app-style pages (ads, training-ai, teaching-language, chatting) sit in a
-`.sx-sub` sub-bar under the shared header.
+Vercel serves the committed pages (there is no build step on Vercel), so **always run `npm run build` before committing**. `npm run build:check` tells you whether any page is out of date.
 
-## SEO, announcements and the bonus offer
+| I want to change…                                | Edit                         |
+| ------------------------------------------------ | ---------------------------- |
+| A service, offer description or FAQ              | `partials/services.json`     |
+| Show or hide all prices                          | `showPrices` in `partials/services.json` |
+| Add or change a portfolio project                | `partials/portfolio.json` (projects with `"sample": true` show a "Sample project" label; remove it when you replace them with real work) |
+| Team roles, mentorship text, terms, join FAQ     | `partials/team.json`         |
+| Partner platforms (referral links)               | `partials/partners.json`     |
+| WhatsApp community link                          | `whatsappCommunity` in `partials/site.json` |
+| Phone, email, WhatsApp number, default WhatsApp message | `partials/site.json`  |
+| A page's SEO title or description                | `partials/site.json` → `pages` |
+| Announcement bar text                            | `partials/site.json` → `announcements` |
+| The header, footer, mobile bar or WhatsApp button | `partials/*.html`           |
 
-- **SEO is generated.** Each page has `<!-- @shared:seo page="earn/chatting" -->` in its head. The title,
-  description, canonical, Open Graph, Twitter cards and JSON-LD (WebPage + BreadcrumbList, plus
-  Organization + WebSite on the home page) come from `pages` in `partials/site.json`, and the same data
-  writes `sitemap.xml`. Edit the copy there, bump that page's `updated` date, then run `npm run build`.
-  FAQPage JSON-LD stays hand-written in the page and must match the FAQ that is visible on it.
-- **Rotating top bar.** The messages are `announcements` in `partials/site.json` (add or remove entries and
-  rebuild). Behaviour lives in `js/shared.js` (5.5 s per message, pauses on hover/focus).
-- **Welcome bonus** (`.sh-bonus`, home page, `js/starhela.js`). Offered only from :00 to :29 of each clock
-  hour in the visitor's local time. Opening the page in that window starts a 10-minute countdown. After it
-  ends, or when the visitor arrives at :30 or later, it stays hidden until the next hour. State is kept in
-  `localStorage` (`sh_bonus_offer`).
-- `404.html` is the shared not-found page (Vercel serves it automatically; `.htaccess` and `server.js` too).
+### Prices (hidden by default)
+
+Prices are hidden: every offer shows "Request a quote". To show prices, set a number in each offer's `from`, then set `"showPrices": true`.
+
+
+Each offer in `services.json` has `from` (a number), `unit` (small text such as "per month") and an optional `note`. Use `"from": null` for "Custom quote". Set `"showPrices": false` to replace every price with "Request a quote". After you have checked your prices, set `"pricesReviewed": true` to silence the build reminder.
+
+### Portfolio
+
+Copy the project object in `portfolio.json`, change the fields and rebuild. Add `"image"` (a 16:10 screenshot URL or `/images/...` path) and `"url"` (the live site). Without an image a neutral browser-window placeholder is shown. `"featured": true` shows the project on the home page.
+
+### WhatsApp buttons
+
+Every WhatsApp button is built from the number in `site.json`, with a pre-filled message. Per-service and per-offer buttons are generated automatically from `services.json`. To add a button by hand in a page, use:
+
+```html
+<!-- @shared:wa class="ag-btn ag-btn-wa" label="Chat on WhatsApp" text="Hello Starhela, I need a logo." -->
+<!-- @end:wa -->
+```
+
+## Project layout
+
+```
+index.html, about.html, services.html, portfolio.html, contact.html, 404.html
+services/                 one page per division (generated from services.json)
+partials/                 shared chrome and content data
+  site.json               contact details, announcements, SEO for every page
+  services.json           services, offers, prices, FAQs
+  portfolio.json          portfolio projects
+  head, header, footer, topbar, mobilenav, fab, wa, sprite, loader, scripts .html
+scripts/
+  build.js                fills the <!-- @shared:... --> markers, generates SEO, sitemap.xml
+  blocks.js               turns the JSON data into HTML (cards, price lists, FAQ, forms)
+partials/ also holds team.json and partners.json
+css/                      starhela.css (design system), agency.css (agency components), shared.css (header/footer)
+js/                       starhela.js (FAQ, reveal, install), shared.js (header, menus), contact.js (request form)
+sw.js, manifest.json      installable app and offline support
+vercel.json, .htaccess    routing, redirects and headers (Vercel / Apache)
+server.js                 local dev server with clean URLs
+```
+
+Do not edit the text between `<!-- @shared:... -->` and `<!-- @end:... -->` markers by hand: it is regenerated by `npm run build`.
+
+## Local development
+
+```bash
+npm install
+npm run dev       # http://localhost:5500
+```
+
+## SEO
+
+`npm run build` generates titles, descriptions, canonical links, Open Graph and Twitter cards, JSON-LD (Organization, WebSite, WebPage, BreadcrumbList, Service) and `sitemap.xml` from `site.json`. FAQ structured data is generated from the same data as the visible FAQ, so the two always match.
+
+## Partner platforms
+
+`partials/partners.json` lists platforms Starhela recommends through referral links. Each partner must state its **fees** and **how people earn** before it can be shown (the build stops with an error otherwise), and the page always shows a referral disclosure. Entries start with `"enabled": false`. After you fill in every field, set `"enabled": true`, remove `"noindex": true` for `partners` in `site.json` and rebuild.
+
+## Request and application forms
+
+The forms on `/contact` and `/join` compose a message and open WhatsApp or the visitor's email app. Nothing is stored on a server. Without JavaScript they still send the message box to WhatsApp.
+
+## Retired content
+
+The earlier "online earning platform" pages (`/earn/*`, `/countries/*`, `/bonus`) were removed. Their URLs redirect (301) to `/services/digital-opportunities` or the home page, configured in `vercel.json`. The original files remain in git history.
+
+## Home page design
+
+The home page has a three-slide hero carousel (`css/home.css`, `js/home.js`), a quick-links strip, "Products and services" tiles, a fact sheet with counters, and the usual process, portfolio, FAQ and community sections. The hero art and tile art are inline SVG and CSS, so the home page needs no hero image downloads. Slide text lives in `index.html`; tiles and the fact sheet are generated from `partials/services.json`.
+
+## Images and speed
+
+All pictures live in `assets/` and are generated, not edited by hand:
+
+```bash
+npm install
+npm run images     # reads originals in assets-src/, writes optimised WebP (several widths) to assets/
+npm run build      # writes srcset, width, height and alt text into every page
+```
+
+- To replace a picture, put the new original in `assets-src/` with the same file name, then run both commands.
+- To add one, add a line to the `IMAGES` list in `scripts/images.js`. Sizes and alt text are saved in `partials/images.json`.
+- Each service picks its photo with `"image"` in `partials/services.json`.
+- Portfolio `image` can be a picture name, an Unsplash link or any image URL. A placeholder shows if it fails to load.
+- Fonts are self-hosted in `fonts/` (no Google Fonts requests). Hero images load at high priority; everything else is lazy-loaded.
+- Logo, favicon, PWA icons and the share image (`og-default.jpg`) are produced by the same script.
+
+## Hero pictures and design system
+
+Page headers use the pictures as CSS backgrounds (`background-size: cover`) with a gradient that fades into the solid brand colour, so headings stay readable. `npm run images` also writes `assets/hero-<slug>-<width>.webp` and `css/heroes.css`; edit the `HEROES` list in `scripts/images.js` to change a picture's position (`pos`) or how much of the header it fills (`span`). Contact keeps its small portrait because the original is only 235px wide. For the sharpest result, replace originals in `assets-src/` with larger files (1600px+ wide) and re-run the two commands.
+Design tokens (colours, radii, shadows, container width) live at the top of `css/starhela.css`.

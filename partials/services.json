@@ -1,0 +1,858 @@
+{
+  "_readme": [
+    "HOW TO EDIT: change text below, then run `npm run build` and commit. Every page that shows services is regenerated from this file.",
+    "PRICES: hidden by default (`showPrices` is false). To show prices, set a number in each offer's `from`, add an optional `unit` (e.g. 'one-time'), then set `showPrices` to true.",
+    "Offers listed under a service appear as cards on that service page and in the contact form's service list.",
+    "IMAGES: each service has an \"image\" name that matches a picture in partials/images.json (made by `npm run images` from /assets-src). Change the name to use a different picture."
+  ],
+  "currency": "KSh",
+  "showPrices": false,
+  "pricesReviewed": true,
+  "process": [
+    {
+      "icon": "chat",
+      "title": "Tell us what you need",
+      "text": "Message us on WhatsApp or use the request form. Share your goal, your deadline and any examples you like."
+    },
+    {
+      "icon": "invoice",
+      "title": "Get a clear quote",
+      "text": "You receive the scope, price and timeline in writing before any work starts, so there are no surprises."
+    },
+    {
+      "icon": "rocket",
+      "title": "Build, review, deliver",
+      "text": "We share progress, you give feedback, and we deliver finished files or a live website, with support afterwards."
+    }
+  ],
+  "why": [
+    {
+      "icon": "user",
+      "title": "A dedicated contact on every project",
+      "text": "No call centres and no passing you around. Every project has one person you talk to, backed by a team that is growing every month."
+    },
+    {
+      "icon": "globe",
+      "title": "100% online, from anywhere",
+      "text": "Everything happens over WhatsApp, email and calls. No office visits, so you can work with Starhela from anywhere in Africa or the world."
+    },
+    {
+      "icon": "phone",
+      "title": "Mobile-first and fast",
+      "text": "Most of your customers browse on a phone, so websites and designs are built for small screens first and kept lightweight."
+    },
+    {
+      "icon": "shield",
+      "title": "Clear quotes and honest advice",
+      "text": "You get the scope, price and timeline in writing before work starts, and you will be told when you do not need something."
+    },
+    {
+      "icon": "graduation",
+      "title": "Mentorship built in",
+      "text": "Newcomers learn alongside experienced professionals, so your project benefits from fresh energy and proven experience."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does Starhela Agencies do?",
+      "a": "Starhela Agencies is an online digital agency with six divisions: Technologies (websites, web apps, hosting and database integration), Technical Support (maintenance, security, backups and fixes), Creative (posters, logos, flyers, cards and social graphics), Marketing (social media, digital marketing and promotion), Online Visibility (SEO, Google indexing and local search) and Digital Opportunities (guidance on genuine online work and skills). Our goal is helping individuals, businesses and organisations establish, grow and manage their digital presence through reliable technology and creative solutions."
+    },
+    {
+      "q": "Is Starhela a big company?",
+      "a": "Starhela is a growing, fully online agency. Every project has one dedicated point of contact, and the team is made up of experienced professionals and newcomers who learn on the job with free mentorship. Capacity and timelines are always agreed honestly before work starts."
+    },
+    {
+      "q": "Can I join the Starhela team?",
+      "a": "Yes. Experienced developers, designers and marketers are welcome, and people who are interested in learning get free mentorship. There is no fee to apply. See the Join the team page for details."
+    },
+    {
+      "q": "Do you have an office I can visit?",
+      "a": "No. Starhela is fully online. Quotes, feedback and delivery all happen over WhatsApp, email and calls. Services that need a physical presence, such as printing or event staffing, are not offered. Designs are delivered as print-ready files for your own printer."
+    },
+    {
+      "q": "How do I get a quote?",
+      "a": "Tap any WhatsApp button on this site, or use the request form on the contact page. Describe what you need and your deadline, and you will get a clear scope, price and timeline before any work begins."
+    },
+    {
+      "q": "How do payments work?",
+      "a": "Payment terms are agreed in your quote before work starts. Clients in Kenya can pay by M-Pesa. For international clients, a suitable payment method is agreed together."
+    },
+    {
+      "q": "Which countries do you work with?",
+      "a": "Clients across Kenya, Africa and the rest of the world, because everything is delivered online. Quotes are given in Kenyan shillings by default, and international clients are quoted in a currency agreed in advance."
+    },
+    {
+      "q": "Do you guarantee results such as followers, sales or jobs?",
+      "a": "No honest agency can. What is guaranteed is the work itself: quality, clear communication and delivery as agreed. Results from marketing or from online opportunities depend on many factors outside anyone's control."
+    }
+  ],
+  "services": [
+    {
+      "slug": "technologies",
+      "image": "technologies",
+      "name": "Starhela Technologies",
+      "short": "Websites, web apps, hosting and maintenance",
+      "icon": "code",
+      "headline": "Websites and web apps that load fast and work on every phone.",
+      "intro": "From a personal portfolio to a full web application, Starhela Technologies covers the whole journey: design, development, domain, hosting and database setup, so your business is online and ready for customers.",
+      "offers": [
+        {
+          "id": "portfolio-websites",
+          "name": "Business and personal portfolio websites",
+          "icon": "laptop",
+          "desc": "Clean, professional websites that present your business, brand or personal work with confidence.",
+          "includes": [
+            "Design that matches your brand",
+            "Mobile-friendly, fast-loading pages",
+            "Contact form and WhatsApp button"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "web-applications",
+          "name": "Web applications and dashboards",
+          "icon": "code",
+          "desc": "Custom web apps and dashboards that organise your data and make daily work easier.",
+          "includes": [
+            "Login and user accounts where needed",
+            "Clear dashboards and reports",
+            "Built to grow with your needs"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "ecommerce",
+          "name": "E-commerce websites",
+          "icon": "card",
+          "desc": "Online shops that let customers browse products and place orders easily from any device.",
+          "includes": [
+            "Product catalogue and ordering flow",
+            "Mobile-first checkout experience",
+            "Order notifications to you"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "landing-registration",
+          "name": "Landing pages and registration systems",
+          "icon": "rocket",
+          "desc": "Focused landing pages and sign-up systems for campaigns, events, courses and launches.",
+          "includes": [
+            "Conversion-focused page layout",
+            "Registration or enquiry forms",
+            "Easy export of submissions"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "domain-hosting",
+          "name": "Domain registration assistance and hosting setup",
+          "icon": "globe",
+          "desc": "Hands-on help choosing, registering and connecting a domain name and getting your site live on reliable hosting.",
+          "includes": [
+            "Domain name guidance and registration help",
+            "Hosting setup and deployment",
+            "Business email guidance"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "redesign-optimisation",
+          "name": "Website redesign and optimisation",
+          "icon": "repeat",
+          "desc": "Give an outdated or slow website a fresh look, better structure and faster loading.",
+          "includes": [
+            "Modern, mobile-friendly redesign",
+            "Speed and image optimisation",
+            "Cleaner navigation and content layout"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "database-integration",
+          "name": "Database integration",
+          "icon": "folder",
+          "desc": "Connect your website or app to a database so records, orders and users are stored and managed properly.",
+          "includes": [
+            "Database design and setup",
+            "Secure connection to your site or app",
+            "Forms and records that save reliably"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        }
+      ],
+      "faq": [
+        {
+          "q": "How long does a website take?",
+          "a": "A simple website typically takes one to two weeks once your content is ready. Larger sites and web apps take longer. You receive a timeline with your quote."
+        },
+        {
+          "q": "Can you help me get a domain name and hosting?",
+          "a": "Yes. We guide you through choosing and registering a domain, set up hosting and deploy your site. You stay the owner of your domain and your content."
+        },
+        {
+          "q": "Can you redesign my existing website?",
+          "a": "Yes. We review what you have, keep what works and improve the design, structure and speed. Share your current link when you request a quote."
+        }
+      ]
+    },
+    {
+      "slug": "technical-support",
+      "image": "technical-support",
+      "name": "Starhela Technical Support",
+      "short": "Maintenance, security, backups and troubleshooting",
+      "icon": "shield",
+      "headline": "Reliable technical support that keeps your website running.",
+      "intro": "A website needs care after launch. Starhela Technical Support looks after updates, security, backups and fixes, so you can focus on your business instead of technical problems.",
+      "offers": [
+        {
+          "id": "website-maintenance",
+          "name": "Website maintenance",
+          "icon": "repeat",
+          "desc": "Regular care that keeps your website working properly, up to date and free of avoidable problems.",
+          "includes": [
+            "Routine checks and updates",
+            "Broken link and form checks",
+            "Monthly or on-request support"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "security-backups",
+          "name": "Website security and backups",
+          "icon": "shield",
+          "desc": "Protect your website and your data with sensible security measures and dependable backups.",
+          "includes": [
+            "Security review and hardening",
+            "Scheduled backups",
+            "Restore help if something goes wrong"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "bug-fixing",
+          "name": "Bug fixing and troubleshooting",
+          "icon": "bolt",
+          "desc": "Find and fix errors, broken pages, slow loading and other issues affecting your website or app.",
+          "includes": [
+            "Problem diagnosis",
+            "Clear explanation of the cause",
+            "Fix tested before handover"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "database-management",
+          "name": "Database management",
+          "icon": "folder",
+          "desc": "Keep your data organised, secure and performing well, with help for cleanups, exports and changes.",
+          "includes": [
+            "Database checks and clean-up",
+            "Exports and imports",
+            "Performance and structure improvements"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "website-updates",
+          "name": "Website updates",
+          "icon": "pencil",
+          "desc": "Need new text, images, pages or features? We update your site quickly and carefully.",
+          "includes": [
+            "Content and image changes",
+            "New pages and sections",
+            "Feature additions"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "remote-assistance",
+          "name": "Remote technical assistance",
+          "icon": "call",
+          "desc": "Get step-by-step help over chat or a call, wherever you are, with website and technical questions.",
+          "includes": [
+            "Support by WhatsApp, call or email",
+            "Screen-sharing help where needed",
+            "Guidance you can follow yourself"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can you maintain a website that someone else built?",
+          "a": "In most cases yes. We first review the site, then agree what is covered. Share the link and what you need when you request support."
+        },
+        {
+          "q": "How do backups work?",
+          "a": "We set up regular backups of your site files and database, store them safely and help you restore them when needed."
+        },
+        {
+          "q": "How quickly can you fix a problem?",
+          "a": "Simple issues are often fixed the same day or within a few days. Larger problems come with a clear timeline after we diagnose them."
+        }
+      ]
+    },
+    {
+      "slug": "creative",
+      "image": "creative",
+      "name": "Starhela Creative",
+      "short": "Posters, logos, flyers, cards and social graphics",
+      "icon": "palette",
+      "headline": "Designs that make your brand look professional and get noticed.",
+      "intro": "Starhela Creative designs the posters, logos, flyers, cards and social media graphics that help you stand out, from a single poster to a complete brand identity.",
+      "offers": [
+        {
+          "id": "posters-banners-flyers",
+          "name": "Posters, banners and flyers",
+          "icon": "image",
+          "desc": "Eye-catching print and digital designs for events, offers, announcements and campaigns.",
+          "includes": [
+            "Print-ready and social-ready files",
+            "Layouts built for clear reading",
+            "Edits until you are happy"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "logo-branding",
+          "name": "Logo design and branding",
+          "icon": "pencil",
+          "desc": "A distinctive logo and brand look that you can use everywhere with confidence.",
+          "includes": [
+            "Original logo concepts",
+            "Colours and fonts that fit your brand",
+            "Files for print and online use"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "invitations-promo",
+          "name": "Invitations and promotional materials",
+          "icon": "envelope",
+          "desc": "Invitations and promotional designs for weddings, birthdays, launches and business events.",
+          "includes": [
+            "Digital and print-ready formats",
+            "Matching designs across items",
+            "Quick turnaround options"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "business-cards",
+          "name": "Business cards",
+          "icon": "card",
+          "desc": "Professional business cards that make a strong first impression.",
+          "includes": [
+            "Front and back layouts",
+            "Print-ready files",
+            "Matching your logo and colours"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "social-graphics",
+          "name": "Social media graphics",
+          "icon": "star",
+          "desc": "Consistent, scroll-stopping graphics for your pages, posts, stories and covers.",
+          "includes": [
+            "Post, story and cover sizes",
+            "Templates you can reuse",
+            "Consistent look across platforms"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "brand-identity",
+          "name": "Brand identity development",
+          "icon": "target",
+          "desc": "A complete, consistent identity covering logo, colours, typography and how your brand looks everywhere.",
+          "includes": [
+            "Logo and colour palette",
+            "Typography and style guidance",
+            "Applications such as cards and social media"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        }
+      ],
+      "faq": [
+        {
+          "q": "What do I need to send for a design?",
+          "a": "Send your text, your logo if you have one, any photos, and examples you like. We handle the layout and ask if anything is missing."
+        },
+        {
+          "q": "Which file formats do I receive?",
+          "a": "You receive print-ready files and web-ready images (such as PDF, PNG and JPG), and source files where they apply to the job."
+        },
+        {
+          "q": "Can I request changes?",
+          "a": "Yes. Revisions are part of the process so the final design is right. We agree the number of revisions in your quote."
+        }
+      ]
+    },
+    {
+      "slug": "marketing",
+      "image": "marketing",
+      "name": "Starhela Marketing",
+      "short": "Social media, digital marketing and promotion",
+      "icon": "megaphone",
+      "headline": "Marketing that helps the right people find and follow your business.",
+      "intro": "Starhela Marketing manages your social media, creates content and runs promotion that builds an audience that engages with your brand. We never promise fake followers or guaranteed sales.",
+      "offers": [
+        {
+          "id": "page-management",
+          "name": "Social media page management",
+          "icon": "people",
+          "desc": "We look after your business pages so they stay active, consistent and professional.",
+          "includes": [
+            "Profile setup and clean-up",
+            "Regular posting",
+            "Replies and community care"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "content-scheduling",
+          "name": "Content creation and scheduling",
+          "icon": "file-text",
+          "desc": "Posts, captions and graphics planned ahead and published on a clear schedule.",
+          "includes": [
+            "Monthly content plan",
+            "Graphics and captions",
+            "Scheduled posting"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "business-promotion",
+          "name": "Business promotion",
+          "icon": "megaphone",
+          "desc": "Practical promotion that puts your products and services in front of the right people.",
+          "includes": [
+            "Promotion plan for your goal",
+            "Offer and announcement posts",
+            "Shareable campaign materials"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "growth-strategies",
+          "name": "Social media growth strategies",
+          "icon": "lightbulb",
+          "desc": "A clear plan to grow your audience steadily with genuine followers.",
+          "includes": [
+            "Audience and competitor review",
+            "Content and posting strategy",
+            "Simple progress tracking"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "digital-advertising",
+          "name": "Digital advertising campaigns",
+          "icon": "target",
+          "desc": "Paid campaigns on social platforms, set up and tracked to reach your chosen audience.",
+          "includes": [
+            "Campaign setup and targeting",
+            "Ad creatives and copy",
+            "Reporting on results"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "audience-engagement",
+          "name": "Audience growth and engagement",
+          "icon": "chat",
+          "desc": "Turn followers into customers with content and conversations that people respond to.",
+          "includes": [
+            "Engagement-focused content",
+            "Community interaction",
+            "Ideas to keep your audience coming back"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        }
+      ],
+      "faq": [
+        {
+          "q": "Do you guarantee followers or sales?",
+          "a": "No. Nobody can honestly guarantee results. We use proven approaches and genuine promotion, and we report clearly on what is working."
+        },
+        {
+          "q": "Which platforms do you work with?",
+          "a": "Facebook, Instagram, TikTok, WhatsApp Business and other major platforms. Tell us where your customers spend time and we advise."
+        },
+        {
+          "q": "Do I need to pay for advertising separately?",
+          "a": "Ad spend on platforms is paid directly by you to the platform. Our service fee covers planning, setup, creatives and reporting."
+        }
+      ]
+    },
+    {
+      "slug": "online-visibility",
+      "image": "visibility",
+      "name": "Starhela Online Visibility",
+      "short": "SEO, Google indexing and search visibility",
+      "icon": "search",
+      "headline": "Be found on Google by the customers already searching for you.",
+      "intro": "Starhela Online Visibility helps your website get indexed, understood and found in search. We improve your site, set up your Google tools and fix what holds your visibility back.",
+      "offers": [
+        {
+          "id": "seo",
+          "name": "Search Engine Optimisation (SEO)",
+          "icon": "search",
+          "desc": "Improve your pages, content and structure so search engines understand and rank your site.",
+          "includes": [
+            "Keyword and page optimisation",
+            "Titles, descriptions and headings",
+            "Content improvement advice"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "google-indexing",
+          "name": "Google indexing and search visibility",
+          "icon": "globe",
+          "desc": "Make sure Google can find, crawl and list your website's pages.",
+          "includes": [
+            "Sitemap and robots setup",
+            "Indexing checks and requests",
+            "Fixing crawl problems"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "google-business",
+          "name": "Google Business Profile setup and optimisation",
+          "icon": "briefcase",
+          "desc": "Set up and optimise your Business Profile so local customers can find you on Search and Maps.",
+          "includes": [
+            "Profile creation and verification help",
+            "Complete, accurate business details",
+            "Photos, services and posts guidance"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "performance",
+          "name": "Website performance optimisation",
+          "icon": "bolt",
+          "desc": "Faster pages keep visitors and help search visibility. We improve speed on mobile and desktop.",
+          "includes": [
+            "Image and code optimisation",
+            "Speed testing before and after",
+            "Mobile experience improvements"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "local-seo",
+          "name": "Local SEO",
+          "icon": "target",
+          "desc": "Appear when people nearby search for what you offer.",
+          "includes": [
+            "Local keywords and pages",
+            "Consistent business listings",
+            "Reviews guidance"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "audits",
+          "name": "Website audits and visibility improvement",
+          "icon": "list-check",
+          "desc": "A clear review of what is helping and hurting your site, with a prioritised action plan.",
+          "includes": [
+            "Technical and content audit",
+            "Prioritised recommendations",
+            "Help carrying them out"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "search-console-analytics",
+          "name": "Search Console and Analytics setup",
+          "icon": "file-text",
+          "desc": "Set up Google Search Console and Analytics so you can see how people find and use your site.",
+          "includes": [
+            "Property setup and verification",
+            "Tracking configured correctly",
+            "A simple guide to reading your data"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        }
+      ],
+      "faq": [
+        {
+          "q": "How long does SEO take to work?",
+          "a": "SEO is gradual. Technical fixes can help quickly, but ranking improvements usually take weeks to months, and no one can honestly guarantee a position on Google."
+        },
+        {
+          "q": "Do I need a website first?",
+          "a": "For most of this service, yes. If you do not have a website yet, Starhela Technologies can build one that is search-ready from the start."
+        },
+        {
+          "q": "What is Google Business Profile?",
+          "a": "It is the free listing that shows your business on Google Search and Maps with your address, hours, photos and reviews. We help you set it up and keep it complete."
+        }
+      ]
+    },
+    {
+      "slug": "digital-opportunities",
+      "image": "opportunities",
+      "name": "Starhela Digital Opportunities",
+      "short": "Guidance on genuine online work and skills",
+      "icon": "briefcase",
+      "headline": "Real guidance for working and earning online, without the scams.",
+      "intro": "Starhela Digital Opportunities is about learning, not selling jobs. We help you build digital skills, understand genuine online work and make smart choices about freelancing and online business. There is never a fee to access work through Starhela, and never income promises.",
+      "offers": [
+        {
+          "id": "web-dev-training",
+          "name": "Beginner web development training",
+          "icon": "code",
+          "desc": "Start learning to build websites with practical, beginner-friendly guidance.",
+          "includes": [
+            "HTML, CSS and JavaScript basics",
+            "Guided practice projects",
+            "Questions answered along the way"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "online-business",
+          "name": "Online business guidance",
+          "icon": "briefcase",
+          "desc": "Advice on starting and running a small business online, step by step.",
+          "includes": [
+            "Choosing what to offer",
+            "Setting up your online presence",
+            "Finding your first customers"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "skills-mentorship",
+          "name": "Digital skills mentorship",
+          "icon": "graduation",
+          "desc": "One-to-one mentorship to grow in the digital skill you choose.",
+          "includes": [
+            "Personal learning plan",
+            "Regular check-ins",
+            "Feedback on your work"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "legit-earning",
+          "name": "Guidance on legitimate online earning opportunities",
+          "icon": "check-circle",
+          "desc": "Learn how to recognise genuine work and avoid scams, with no income promises.",
+          "includes": [
+            "How to verify an opportunity",
+            "Free platforms and resources",
+            "Red flags to avoid"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        },
+        {
+          "id": "entrepreneurship",
+          "name": "Digital entrepreneurship mentorship",
+          "icon": "lightbulb",
+          "desc": "Mentorship for people building a business or brand with digital tools.",
+          "includes": [
+            "Idea and plan review",
+            "Tools and workflow advice",
+            "Ongoing support as you grow"
+          ],
+          "from": null,
+          "unit": "",
+          "note": ""
+        }
+      ],
+      "checklist": {
+        "title": "How to spot a genuine online opportunity",
+        "intro": "Scams targeting people who want to earn online are common. Run any offer through these checks before you pay, share personal details or invite friends.",
+        "good": {
+          "title": "Signs it may be genuine",
+          "items": [
+            "A company or client you can verify independently",
+            "Free to apply: you are never asked to pay to be \"registered\"",
+            "Written terms covering the work, how much and when you are paid",
+            "Payment comes from clients for real work, not from recruiting others",
+            "Reviews and a track record you can check outside their own website"
+          ]
+        },
+        "bad": {
+          "title": "Red flags to walk away from",
+          "items": [
+            "An upfront \"activation\", \"registration\" or \"training\" fee",
+            "Guaranteed income or promises of fast, easy money",
+            "You are mainly paid for bringing in other people",
+            "Pressure tactics: countdown timers, \"limited slots\", \"pay now\"",
+            "Requests for your M-Pesa PIN, passwords or one-time codes"
+          ]
+        }
+      },
+      "resources": {
+        "title": "Free places to start",
+        "intro": "These are well-known platforms and learning sites. Starhela is independent of them and earns nothing from these particular links. (Partner platforms, where Starhela may earn a referral reward, are listed separately and clearly marked.) Availability, fees and payout options differ by country, so always read each platform's current terms.",
+        "groups": [
+          {
+            "title": "Freelance marketplaces",
+            "items": [
+              {
+                "name": "Upwork",
+                "url": "https://www.upwork.com",
+                "desc": "Large marketplace for freelance projects in writing, design, development and more."
+              },
+              {
+                "name": "Fiverr",
+                "url": "https://www.fiverr.com",
+                "desc": "Sell fixed-price services, called gigs, to clients worldwide."
+              },
+              {
+                "name": "Freelancer",
+                "url": "https://www.freelancer.com",
+                "desc": "Bid on projects across many skill areas."
+              }
+            ]
+          },
+          {
+            "title": "Remote job boards",
+            "items": [
+              {
+                "name": "We Work Remotely",
+                "url": "https://weworkremotely.com",
+                "desc": "Remote job listings across programming, design, marketing and support."
+              },
+              {
+                "name": "Remotive",
+                "url": "https://remotive.com",
+                "desc": "Curated remote jobs and a community for remote workers."
+              }
+            ]
+          },
+          {
+            "title": "Learn digital skills",
+            "items": [
+              {
+                "name": "freeCodeCamp",
+                "url": "https://www.freecodecamp.org",
+                "desc": "Free coding lessons and projects, from web basics to advanced topics."
+              },
+              {
+                "name": "Coursera",
+                "url": "https://www.coursera.org",
+                "desc": "University and company courses. Financial aid is available for many of them."
+              },
+              {
+                "name": "HubSpot Academy",
+                "url": "https://academy.hubspot.com",
+                "desc": "Free courses in digital marketing, sales and content."
+              },
+              {
+                "name": "Google Skillshop",
+                "url": "https://skillshop.withgoogle.com",
+                "desc": "Free training on Google tools such as Analytics and Ads."
+              },
+              {
+                "name": "Canva Design School",
+                "url": "https://www.canva.com/designschool/",
+                "desc": "Free lessons on design basics and using Canva."
+              }
+            ]
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Does Starhela offer jobs, and is there a fee to join?",
+          "a": "Starhela is growing and welcomes new team members, including free mentorship for beginners, and there is never a fee to apply (see Join the team). The Digital Opportunities service itself is guidance and learning: pointing you to genuine platforms, helping you prepare and showing you how to spot scams. It never sells access to jobs."
+        },
+        {
+          "q": "Can you guarantee I will earn money online?",
+          "a": "No, and be careful with anyone who does. Online income depends on your skills, effort, market and patience. What this service gives you is clarity, a plan and honest feedback."
+        },
+        {
+          "q": "Are the platforms you list affiliated with Starhela?",
+          "a": "The free resources listed on this page are independent, and Starhela earns nothing from those links. Partner platforms are different: if you join one through a Starhela referral link, Starhela may receive a reward from that platform. Those are listed on the Partner platforms page together with their fees, so you can decide with full information."
+        },
+        {
+          "q": "Is any of this free?",
+          "a": "Yes. The scam checklist and the resource list on this page are free to use. Personal sessions and reviews are optional and quoted on request."
+        }
+      ]
+    }
+  ]
+}

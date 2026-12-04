@@ -1,277 +1,185 @@
 {
-  "registerUrl": "https://mulaearn.com/c/U3lkbmV5",
-  "loginUrl": "https://mulaearn.com/login.php",
+  "siteUrl": "https://www.starhelaagencies.com",
+  "siteName": "Starhela Agencies",
+  "tagline": "From Stars to Hela",
+  "slogan": "STARHELA AGENCIES — FROM STARS TO HELA.",
+  "description": "Starhela Agencies helps individuals, businesses and organisations establish, grow and manage their digital presence: websites and web apps, technical support, design, social media marketing, SEO and digital skills guidance.",
   "phone": "+254 745 656 143",
   "phoneHref": "+254745656143",
   "email": "starhelaofficials@gmail.com",
   "whatsapp": "https://wa.me/254745656143",
-  "whatsappChannel": "https://whatsapp.com/channel/0029VbD0NZf0VycJyk85mq16",
-  "logo": "https://res.cloudinary.com/dovhxt8ye/image/upload/v1792674480/starhela_logo_h5wbhk.png",
-  "favicon": "https://res.cloudinary.com/duccwuddw/image/upload/q_auto/f_auto/v1779332678/starhela-favicon_zxxpkq.png",
-  "activities": [
-    {
-      "slug": "chatting",
-      "name": "Chat with foreigners",
-      "short": "Paid conversations with people worldwide",
-      "icon": "chat"
-    },
-    {
-      "slug": "virtual-assistance",
-      "name": "Virtual assistance",
-      "short": "Email, scheduling and research for global clients",
-      "icon": "briefcase",
-      "badge": "New"
-    },
-    {
-      "slug": "training-ai",
-      "name": "AI training tasks",
-      "short": "Label images, text and audio",
-      "icon": "robot"
-    },
-    {
-      "slug": "online-writing",
-      "name": "Online writing",
-      "short": "Articles and short content for clients",
-      "icon": "pencil"
-    },
-    {
-      "slug": "teaching-language",
-      "name": "Teach a language",
-      "short": "Share your language and culture",
-      "icon": "language"
-    },
-    {
-      "slug": "surveys",
-      "name": "Paid surveys",
-      "short": "Give your opinion, get rewarded",
-      "icon": "clipboard"
-    },
-    {
-      "slug": "hotel-reviews",
-      "name": "Hotel reviews",
-      "short": "Review lodges in the US and UAE",
-      "icon": "hotel"
-    },
-    {
-      "slug": "ads",
-      "name": "Watch ads",
-      "short": "Short sponsor tasks, quick payouts",
-      "icon": "megaphone"
-    }
-  ],
-  "countries": [
-    {
-      "slug": "kenya",
-      "name": "Kenya",
-      "flag": "🇰🇪"
-    },
-    {
-      "slug": "uganda",
-      "name": "Uganda",
-      "flag": "🇺🇬"
-    },
-    {
-      "slug": "nigeria",
-      "name": "Nigeria",
-      "flag": "🇳🇬"
-    },
-    {
-      "slug": "tanzania",
-      "name": "Tanzania",
-      "flag": "🇹🇿"
-    },
-    {
-      "slug": "ghana",
-      "name": "Ghana",
-      "flag": "🇬🇭"
-    },
-    {
-      "slug": "cameroon",
-      "name": "Cameroon",
-      "flag": "🇨🇲"
-    },
-    {
-      "slug": "zambia",
-      "name": "Zambia",
-      "flag": "🇿🇲"
-    },
-    {
-      "slug": "burundi",
-      "name": "Burundi",
-      "flag": "🇧🇮"
-    }
-  ],
-  "siteUrl": "https://www.starhelaagencies.com",
-  "siteName": "Starhela Agencies",
-  "defaultImage": "https://res.cloudinary.com/dovhxt8ye/image/upload/v1777814668/starheladesign_pc7nvp.jpg",
+  "waDefaultText": "Hello Starhela Agencies, I would like to make an enquiry.",
+  "logo": "https://www.starhelaagencies.com/assets/icon-512.png",
+  "favicon": "/assets/favicon-32.png",
+  "defaultImage": "https://www.starhelaagencies.com/assets/og-default.jpg",
   "announcements": [
     {
-      "slug": "virtual-assistance",
-      "icon": "briefcase",
+      "slug": "technologies",
+      "icon": "code",
       "tag": "New",
-      "text": "Virtual assistance is open. Work for clients abroad.",
-      "linkText": "See how it works",
-      "linkHref": "/earn/virtual-assistance"
+      "text": "Need a website? Starhela Technologies builds fast, mobile-friendly sites and web apps.",
+      "linkText": "See website services",
+      "linkHref": "/services/technologies"
     },
     {
-      "slug": "hotel-reviews",
-      "icon": "hotel",
-      "text": "Hotel reviews: write honest reviews of lodges in the US and UAE.",
-      "linkText": "Start reviewing",
-      "linkHref": "/earn/hotel-reviews"
+      "slug": "visibility",
+      "icon": "search",
+      "text": "Get found on Google with SEO, Google Business Profile and local search help.",
+      "linkText": "See online visibility",
+      "linkHref": "/services/online-visibility"
     },
     {
-      "slug": "chatting",
-      "icon": "chat",
-      "text": "Chat with foreigners from anywhere and get paid for your conversations.",
-      "linkText": "Start chatting",
-      "linkHref": "/earn/chatting"
+      "slug": "creative",
+      "icon": "palette",
+      "text": "Posters, logos, flyers and business cards by Starhela Creative.",
+      "linkText": "See design services",
+      "linkHref": "/services/creative"
+    },
+    {
+      "slug": "join",
+      "icon": "graduation",
+      "text": "Join the Starhela team. Free mentorship for beginners and a place for experienced pros.",
+      "linkText": "See how to join",
+      "linkHref": "/join"
+    },
+    {
+      "slug": "community",
+      "icon": "people",
+      "text": "Join the Starhela WhatsApp community for updates and follow-up.",
+      "linkText": "Join community",
+      "linkHref": "https://chat.whatsapp.com/Ir5lbHCr9rPCLuvVzvHAyD"
     }
   ],
   "pages": {
     "index": {
-      "title": "Starhela Agencies | Earn Money Online in Africa",
-      "description": "Earn money online across Africa with Starhela. Chat with foreigners, review hotels, train AI and more, then withdraw to M-Pesa, Airtel Money or MTN.",
+      "title": "Starhela Agencies | Websites, Support, Design, Marketing & SEO",
+      "description": "Starhela helps individuals, businesses and organisations establish, grow and manage their digital presence: websites, technical support, design, marketing, SEO and digital skills.",
       "crumb": "Home",
       "locale": "en_KE",
-      "updated": "2026-10-21",
+      "updated": "2026-12-04",
       "type": "home"
     },
-    "bonus": {
-      "title": "Agent Bonus Program: Earn Referral Rewards | Starhela",
-      "description": "Become a Starhela Agent and earn bonuses across 3 network levels as people you refer join and earn. Completely optional. Available in 54+ African countries.",
-      "crumb": "Agent bonus",
+    "services": {
+      "title": "Services | Websites, Support, Design, Marketing & SEO | Starhela",
+      "description": "Explore all six Starhela divisions: Technologies, Technical Support, Creative, Marketing, Online Visibility and Digital Opportunities. Request a quote on WhatsApp.",
+      "crumb": "Services",
       "locale": "en_KE",
-      "updated": "2026-10-21"
+      "updated": "2026-12-04"
     },
-    "earn/chatting": {
-      "title": "Get Paid to Chat With Foreigners Online | Starhela",
-      "description": "Chat with people from the UK, USA, Canada and Qatar and get paid for your conversations. Withdraw to M-Pesa, Airtel Money or MTN with Starhela.",
-      "crumb": "Chat with foreigners",
+    "services/technologies": {
+      "title": "Website Development & Web Apps | Starhela Technologies",
+      "description": "Business and portfolio websites, web applications, e-commerce, landing pages, domain and hosting setup, redesign and database integration. Request a quote.",
+      "crumb": "Starhela Technologies",
       "locale": "en_KE",
-      "updated": "2026-10-21"
+      "updated": "2026-12-04",
+      "type": "service",
+      "service": "technologies"
     },
-    "earn/hotel-reviews": {
-      "title": "Hotel Reviews: Review Lodges in the US & UAE | Starhela",
-      "description": "Browse lodge profiles across the United States and the UAE and write honest reviews of places you have stayed at, with Starhela.",
-      "crumb": "Hotel reviews",
+    "services/technical-support": {
+      "title": "Website Maintenance, Security & Support | Starhela Technical Support",
+      "description": "Website maintenance, security and backups, bug fixing, database management, updates and remote technical assistance from Starhela Technical Support.",
+      "crumb": "Starhela Technical Support",
       "locale": "en_KE",
-      "updated": "2026-10-21"
+      "updated": "2026-12-04",
+      "type": "service",
+      "service": "technical-support"
     },
-    "earn/virtual-assistance": {
-      "title": "Virtual Assistant Jobs: Work for Clients Abroad | Starhela",
-      "description": "Work as a virtual assistant for business owners in the UK, USA, Canada and Australia. Handle email, scheduling, research and support from Africa.",
-      "crumb": "Virtual assistance",
+    "services/creative": {
+      "title": "Logo, Poster, Flyer & Brand Design | Starhela Creative",
+      "description": "Posters, banners, flyers, logo design and branding, invitations, business cards, social media graphics and brand identity development.",
+      "crumb": "Starhela Creative",
       "locale": "en_KE",
-      "updated": "2026-10-21"
+      "updated": "2026-12-04",
+      "type": "service",
+      "service": "creative"
     },
-    "earn/training-ai": {
-      "title": "Train AI & Earn Money Across Africa | Starhela",
-      "description": "Join 120,000+ Africans earning real money labeling images, classifying text and annotating audio for AI companies. Withdraw via M-Pesa, Airtel Money & MTN.",
-      "crumb": "AI training tasks",
+    "services/marketing": {
+      "title": "Social Media & Digital Marketing | Starhela Marketing",
+      "description": "Social media page management, content creation, business promotion, growth strategies, digital advertising and audience engagement.",
+      "crumb": "Starhela Marketing",
       "locale": "en_KE",
-      "updated": "2026-10-21"
+      "updated": "2026-12-04",
+      "type": "service",
+      "service": "marketing"
     },
-    "earn/online-writing": {
-      "title": "Online Writing Jobs for African Writers | Starhela",
-      "description": "Starhela connects businesses with vetted freelance writers for blog posts, guides, whitepapers and more. Apply as a writer and start earning.",
-      "crumb": "Online writing",
+    "services/online-visibility": {
+      "title": "SEO, Google Indexing & Local Search | Starhela Online Visibility",
+      "description": "Search engine optimisation, Google indexing, Google Business Profile, local SEO, website audits, performance optimisation and Search Console setup.",
+      "crumb": "Starhela Online Visibility",
       "locale": "en_KE",
-      "updated": "2026-10-21"
+      "updated": "2026-12-04",
+      "type": "service",
+      "service": "online-visibility"
     },
-    "earn/surveys": {
-      "title": "Paid Surveys: Get Rewarded for Your Opinion | Starhela",
-      "description": "Complete paid surveys and earn real money via M-Pesa, Airtel Money, MTN and Orange Money. Join 120,000+ Africans already earning with Starhela.",
-      "crumb": "Paid surveys",
+    "services/digital-opportunities": {
+      "title": "Digital Skills & Genuine Online Work Guidance | Starhela",
+      "description": "Beginner web development training, online business guidance, digital skills mentorship and honest guidance on legitimate online earning opportunities.",
+      "crumb": "Starhela Digital Opportunities",
       "locale": "en_KE",
-      "updated": "2026-10-21"
+      "updated": "2026-12-04",
+      "type": "service",
+      "service": "digital-opportunities"
     },
-    "earn/teaching-language": {
-      "title": "Teach African Languages & Culture | Starhela",
-      "description": "Teach African languages, share your culture and earn by teaching your native language, or learn from native teachers across Africa, on Starhela.",
-      "crumb": "Teach a language",
+    "about": {
+      "title": "About Starhela Agencies | Our Goal, Divisions and Team",
+      "description": "Starhela Agencies helps individuals, businesses and organisations establish, grow and manage their digital presence through reliable technology and creative solutions.",
+      "crumb": "About",
       "locale": "en_KE",
-      "updated": "2026-10-21"
+      "updated": "2026-12-04"
     },
-    "earn/ads": {
-      "title": "Watch Ads & Earn Daily | Starhela",
-      "description": "Earn up to $2.5 daily by watching and clicking Instagram and Facebook ads. Short sponsor tasks with quick mobile money payouts on Starhela.",
-      "crumb": "Watch ads",
+    "portfolio": {
+      "title": "Portfolio: Web Development Projects | Starhela Agencies",
+      "description": "Websites and web applications built by Starhela Agencies. See what was built, the technologies used and how to start your own project.",
+      "crumb": "Portfolio",
       "locale": "en_KE",
-      "updated": "2026-10-21"
+      "updated": "2026-12-04"
     },
-    "countries/kenya": {
-      "title": "StarHela Kenya | Earn Online & Chat With Foreigners",
-      "description": "Join StarHela Kenya. One-time activation KSh 500. Chat with foreigners, AI labeling, surveys, ads & more. Withdraw to M-Pesa & Airtel Money.",
-      "crumb": "Kenya",
+    "join": {
+      "title": "Join the Team | Free Mentorship & Opportunities | Starhela",
+      "description": "Starhela Agencies is growing. Experienced developers, designers and marketers are welcome, and beginners get free mentorship. No fee to apply.",
+      "crumb": "Join the team",
       "locale": "en_KE",
-      "updated": "2026-10-21",
-      "image": "https://res.cloudinary.com/dovhxt8ye/image/upload/v1785155876/starhela_kenya_capqei.png"
+      "updated": "2026-12-04"
     },
-    "countries/uganda": {
-      "title": "StarHela Uganda | Earn Online & Chat With Foreigners",
-      "description": "Join StarHela Uganda. One-time activation 19,500 UGX. Chat with foreigners, AI labeling, surveys, ads & more. Withdraw to Airtel Money & MTN.",
-      "crumb": "Uganda",
-      "locale": "en_UG",
-      "updated": "2026-10-21",
-      "image": "https://res.cloudinary.com/dovhxt8ye/image/upload/v1785151648/starhela_uganda_fs9td2.png"
+    "partners": {
+      "title": "Partner Platforms | Starhela Agencies",
+      "description": "Partner platforms recommended by Starhela, with their fees and our referral disclosure stated up front, plus free guidance from the Starhela team.",
+      "crumb": "Partner platforms",
+      "locale": "en_KE",
+      "updated": "2026-11-29",
+      "noindex": true
     },
-    "countries/nigeria": {
-      "title": "StarHela Nigeria | Earn Online & Chat With Foreigners",
-      "description": "Join StarHela Nigeria. One-time activation ₦9,000. Chat with foreigners, AI labeling, surveys, ads & more. Withdraw to bank, OPay, Palmpay or Moniepoint.",
-      "crumb": "Nigeria",
-      "locale": "en_NG",
-      "updated": "2026-10-21",
-      "image": "https://res.cloudinary.com/dovhxt8ye/image/upload/v1785155598/starhela_nigeria_ts5xks.png"
+    "contact": {
+      "title": "Contact & Request a Service | Starhela Agencies",
+      "description": "Request a quote for a website, support, design, marketing or SEO project. Message Starhela Agencies on WhatsApp, send an email or use the request form.",
+      "crumb": "Contact",
+      "locale": "en_KE",
+      "updated": "2026-12-04"
     },
-    "countries/ghana": {
-      "title": "StarHela Ghana | Earn Online & Chat With Foreigners",
-      "description": "Join StarHela Ghana. One-time activation GHS 95. Chat with foreigners, AI labeling, surveys, ads & more. Withdraw to MTN, Vodafone Cash & AirtelTigo.",
-      "crumb": "Ghana",
-      "locale": "en_GH",
-      "updated": "2026-10-21",
-      "image": "https://res.cloudinary.com/dovhxt8ye/image/upload/v1785156882/starhela_ghana_jdosxo.png"
+    "privacy": {
+      "title": "Privacy Policy | Starhela Agencies",
+      "description": "How Starhela Agencies handles your information when you visit this website, use the request forms or contact us.",
+      "crumb": "Privacy Policy",
+      "locale": "en_KE",
+      "updated": "2026-12-04"
     },
-    "countries/zambia": {
-      "title": "StarHela Zambia | Earn Online & Chat With Foreigners",
-      "description": "Join StarHela Zambia. One-time activation 130 ZMW. Chat with foreigners, AI labeling, surveys, ads & more. Withdraw to Airtel Money & MTN.",
-      "crumb": "Zambia",
-      "locale": "en_ZM",
-      "updated": "2026-10-21",
-      "image": "https://res.cloudinary.com/dovhxt8ye/image/upload/v1785142083/zambia-starhela_yaxw55.png"
-    },
-    "countries/tanzania": {
-      "title": "StarHela Tanzania | Njia Nyingi za Kupata Pesa Mtandaoni",
-      "description": "Jiunge na StarHela Tanzania. Ada ya mara moja TZS 11,000. Ongea na wageni, AI labeling, surveys na matangazo. Toa pesa kwa Halopesa, Airtel Money, Vodacom au Tigo Pesa.",
-      "crumb": "Tanzania",
-      "locale": "sw_TZ",
-      "updated": "2026-10-21",
-      "image": "https://res.cloudinary.com/dovhxt8ye/image/upload/v1785151648/starhela_tanzania_fs9td2.png",
-      "lang": "sw"
-    },
-    "countries/cameroon": {
-      "title": "StarHela Cameroun | Gagnez de l'argent en ligne",
-      "description": "Rejoignez StarHela Cameroun. Activation unique 4 500 FCFA. Discutez avec des étrangers, étiquetage IA, sondages et publicités. Retrait sur MTN MoMo ou Orange Money.",
-      "crumb": "Cameroon",
-      "locale": "fr_CM",
-      "updated": "2026-10-21",
-      "image": "https://res.cloudinary.com/dovhxt8ye/image/upload/v1785157797/starhela_cameroon_das0bz.png",
-      "lang": "fr"
-    },
-    "countries/burundi": {
-      "title": "StarHela Burundi | Kora amafaranga online",
-      "description": "Injira StarHela Burundi. Kwishyura rimwe 30,000 BIF. Ganira n’abanyamahanga, gukora imirimo ya AI, ibibazo & amatangazo. Kwishyura kuri M-Pesa, Airtel Money & Lumicash.",
-      "crumb": "Burundi",
-      "locale": "rn_BI",
-      "updated": "2026-10-21",
-      "image": "https://res.cloudinary.com/dovhxt8ye/image/upload/v1785158578/starhela_burundi_cqfthu.png",
-      "lang": "rn"
+    "terms": {
+      "title": "Terms of Service | Starhela Agencies",
+      "description": "The terms that apply when you use the Starhela Agencies website and request our services.",
+      "crumb": "Terms of Service",
+      "locale": "en_KE",
+      "updated": "2026-12-04"
     },
     "404": {
       "title": "Page not found | Starhela Agencies",
       "description": "This page could not be found.",
       "noindex": true,
-      "updated": "2026-10-21"
+      "updated": "2026-11-26"
     }
-  }
+  },
+  "whatsappCommunity": "https://chat.whatsapp.com/Ir5lbHCr9rPCLuvVzvHAyD",
+  "mission": "Helping individuals, businesses and organisations establish, grow and manage their digital presence through reliable technology and creative solutions.",
+  "logoSm": "/assets/logo-320.webp",
+  "logoLg": "/assets/logo-480.webp",
+  "faviconSm": "/assets/apple-touch-icon.png"
 }

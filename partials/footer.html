@@ -1,48 +1,58 @@
-<footer class="sx-footer">
+<footer class="sx-footer" aria-label="Site footer">
   <div class="sx-f-inner">
     <div class="sx-f-top">
       <div class="sx-f-brand">
         <a class="sx-logo sx-logo-foot" href="/" aria-label="Starhela Agencies home">
-          <img class="sx-logo-img" src="{{logo}}" alt="Starhela Agencies" loading="lazy" decoding="async" />
+          <img class="sx-logo-img" src="{{logoSm}}" srcset="{{logoSm}} 320w, {{logoLg}} 480w" sizes="190px" alt="Starhela Agencies" width="164" height="52" loading="lazy" decoding="async" />
         </a>
-        <p class="sx-f-blurb">Africa's online earning platform. Chat with foreigners, train AI, teach a language, work as a virtual assistant and more, from your phone or laptop and on your own schedule.</p>
+        <p class="sx-f-slogan"><svg class="sx-ico" aria-hidden="true"><use href="#icon-star"></use></svg><span>From Stars to Hela</span></p>
+        <p class="sx-f-blurb">{{mission}}</p>
         <ul class="sx-f-contact">
+          <li><svg class="sx-ico" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><a href="{{waHref}}" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
           <li><svg class="sx-ico" aria-hidden="true"><use href="#icon-call"></use></svg><a href="tel:{{phoneHref}}">{{phone}}</a></li>
           <li><svg class="sx-ico" aria-hidden="true"><use href="#icon-envelope"></use></svg><a href="mailto:{{email}}">{{email}}</a></li>
-          <li><svg class="sx-ico" aria-hidden="true"><use href="#icon-chat"></use></svg><a href="{{whatsapp}}" target="_blank" rel="noopener">WhatsApp support</a></li>
-          <li><svg class="sx-ico" aria-hidden="true"><use href="#icon-megaphone"></use></svg><a href="{{whatsappChannel}}" target="_blank" rel="noopener">Join our WhatsApp channel</a></li>
+          <li><svg class="sx-ico" aria-hidden="true"><use href="#icon-globe"></use></svg><span>Online agency, serving clients everywhere</span></li>
         </ul>
       </div>
 
-      <div class="sx-f-col">
-        <div class="sx-f-title" role="heading" aria-level="2">Ways to earn</div>
+      <nav class="sx-f-col" aria-label="Footer services">
+        <div class="sx-f-title" role="heading" aria-level="2">Services</div>
         <ul class="sx-f-list">
-{{#each activities}}          <li><a href="/earn/{{slug}}">{{name}}</a>{{#if badge}} <i class="sx-tag">{{badge}}</i>{{/if}}</li>
+{{#each services}}          <li><a href="/services/{{slug}}">{{name}}</a></li>
 {{/each}}        </ul>
-      </div>
+      </nav>
 
-      <div class="sx-f-col">
-        <div class="sx-f-title" role="heading" aria-level="2">Countries</div>
-        <ul class="sx-f-list">
-{{#each countries}}          <li><a href="/countries/{{slug}}"><span aria-hidden="true">{{flag}}</span> {{name}}</a></li>
-{{/each}}        </ul>
-      </div>
-
-      <div class="sx-f-col">
-        <div class="sx-f-title" role="heading" aria-level="2">Starhela</div>
+      <nav class="sx-f-col" aria-label="Footer company">
+        <div class="sx-f-title" role="heading" aria-level="2">Company</div>
         <ul class="sx-f-list">
           <li><a href="/">Home</a></li>
-          <li><a href="/bonus">Agent bonus program</a></li>
-          <li><a href="{{registerUrl}}" class="go-register" target="_blank" rel="noopener">Register</a></li>
-          <li><a href="{{loginUrl}}" target="_blank" rel="noopener">Log in</a></li>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/services">All services</a></li>
+          <li><a href="/portfolio">Portfolio</a></li>
+          <li><a href="/join">Join the team</a></li>
+          <li><a href="/contact">Contact and requests</a></li>
+        </ul>
+      </nav>
+
+      <nav class="sx-f-col" aria-label="Footer resources and legal">
+        <div class="sx-f-title" role="heading" aria-level="2">Resources</div>
+        <ul class="sx-f-list">
+          <li><a href="{{whatsappCommunity}}" target="_blank" rel="noopener">WhatsApp community</a></li>
+          <li><a href="/partners">Partner platforms</a></li>
+          <li><a href="/services/digital-opportunities#spot-scams">Spot online scams</a></li>
           <li><button class="sx-f-install js-install-btn" type="button" aria-label="Install Starhela app" hidden>Install app</button></li>
         </ul>
-      </div>
+        <div class="sx-f-title sx-f-title-legal" role="heading" aria-level="2">Legal</div>
+        <ul class="sx-f-list">
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+        </ul>
+      </nav>
     </div>
 
     <div class="sx-f-bottom">
       <p>© {{year}} Starhela Agencies. All rights reserved.</p>
-      <p class="sx-f-badge"><svg class="sx-ico" aria-hidden="true"><use href="#icon-info-circle"></use></svg><span>AFRICA & WORLDWIDE</span></p>
+      <a class="sx-f-top-link" href="#main">Back to top ↑</a>
     </div>
   </div>
 </footer>

@@ -1,0 +1,123 @@
+{
+  "web-apps": {
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "w": 1920,
+    "h": 1080,
+    "alt": "Person using a smartphone and laptop to browse a website"
+  },
+  "technologies": {
+    "widths": [
+      400,
+      800
+    ],
+    "w": 800,
+    "h": 800,
+    "alt": "Laptop and phones showing website code on a glowing purple background"
+  },
+  "technical-support": {
+    "widths": [
+      480,
+      800,
+      1000
+    ],
+    "w": 1000,
+    "h": 667,
+    "alt": "Support team monitoring screens and helping customers with headsets"
+  },
+  "creative": {
+    "widths": [
+      320,
+      457
+    ],
+    "w": 457,
+    "h": 671,
+    "alt": "Colourful abstract poster design with a glowing square frame",
+    "pos": "50% 35%"
+  },
+  "marketing": {
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1372,
+    "h": 1029,
+    "alt": "Hands typing on a laptop with a digital marketing analytics display"
+  },
+  "visibility": {
+    "widths": [
+      480,
+      612
+    ],
+    "w": 612,
+    "h": 408,
+    "alt": "Person at a laptop with a search engine optimisation (SEO) graphic"
+  },
+  "opportunities": {
+    "widths": [
+      480,
+      720
+    ],
+    "w": 720,
+    "h": 405,
+    "alt": "Hands holding a tablet with app icons rising from the screen"
+  },
+  "portfolio": {
+    "widths": [
+      480,
+      850
+    ],
+    "w": 850,
+    "h": 541,
+    "alt": "Desk with a laptop, camera, coffee and notebook"
+  },
+  "join": {
+    "widths": [
+      480,
+      617
+    ],
+    "w": 617,
+    "h": 324,
+    "alt": "Team members listening during a meeting around a table"
+  },
+  "about": {
+    "widths": [
+      480,
+      865
+    ],
+    "w": 865,
+    "h": 379,
+    "alt": "Illustration of a digital marketing funnel with charts and people"
+  },
+  "contact": {
+    "widths": [
+      235
+    ],
+    "w": 235,
+    "h": 215,
+    "alt": "Smiling Starhela support agent wearing a headset"
+  },
+  "project-starhela": {
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1600,
+    "h": 1000,
+    "alt": "Home page of the Starhela Agencies website"
+  },
+  "emblem": {
+    "widths": [
+      256,
+      512
+    ],
+    "w": 1024,
+    "h": 1024,
+    "alt": "Starhela Agencies emblem: From Stars to Hela"
+  }
+}

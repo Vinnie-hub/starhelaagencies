@@ -2,8 +2,8 @@
    STARHELA AGENCIES — Local Development Server
    ═══════════════════════════════════════════════════════
    Mimics the production .htaccess rewrite rules locally:
-     - Clean URLs  → serve .html files (e.g. /earn/surveys → earn/surveys.html)
-     - .html URLs  → 301 redirect to clean URL (e.g. /earn/surveys.html → /earn/surveys)
+     - Clean URLs  → serve .html files (e.g. /services/creative → services/creative.html)
+     - .html URLs  → 301 redirect to clean URL (e.g. /services/creative.html → /services/creative)
      - Directory traversal protection
      - Serves static assets (CSS, JS, images) normally
 
@@ -47,12 +47,12 @@ app.use((_req, res, next) => {
   next();
 });
 
-/* ── Middleware: retired / misspelled URLs → Virtual Assistance ── */
-app.get(/^\/earn\/videos(\.html)?\/?$/, (_req, res) =>
-  res.redirect(301, "/earn/hotel-reviews"),
+/* ── Middleware: retired earning-platform URLs (match vercel.json) ── */
+app.get(/^\/earn(\/.*)?$/, (_req, res) =>
+  res.redirect(301, "/services/digital-opportunities"),
 );
-app.get(/^\/earn\/(spinandwin|virtual-assitance)(\.html)?\/?$/, (_req, res) =>
-  res.redirect(301, "/earn/virtual-assistance"),
+app.get(/^\/(countries(\/.*)?|bonus(\.html)?)\/?$/, (_req, res) =>
+  res.redirect(301, "/"),
 );
 
 /* ── Middleware: 301 redirect .html URLs to clean URLs ── */
@@ -84,7 +84,7 @@ app.use((req, res, next) => {
     return next();
   }
 
-  // Try: /earn/surveys → earn/surveys.html
+  // Try: /services/creative → services/creative.html
   // Strip leading slash so path.join works correctly on Windows
   const relativePath = url.startsWith("/") ? url.slice(1) : url;
   const htmlPath = path.join(ROOT, relativePath + HTML_EXT);
