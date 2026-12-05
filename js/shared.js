@@ -279,3 +279,15 @@
     });
   }
 })();
+
+/* Online placeholder pictures: if one cannot load, hide it so the brand panel behind it shows. */
+document.addEventListener(
+  "error",
+  function (e) {
+    var el = e.target;
+    if (el && el.tagName === "IMG" && el.hasAttribute("data-ext-img") && el.parentNode) {
+      el.parentNode.classList.add("is-failed");
+    }
+  },
+  true,
+);

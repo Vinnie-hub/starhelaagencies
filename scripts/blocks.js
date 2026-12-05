@@ -71,6 +71,7 @@ module.exports = function createBlocks({ site, services, portfolio, team, partne
   function priceHtml(o) {
     if (!services.showPrices) return `<span class="ag-price-main">Request a quote</span>`;
     if (o.from == null) return `<span class="ag-price-main">Custom quote</span>`;
+    if (o.from === 0) return `<span class="ag-price-main">Free</span>`;
     return (
       `<span class="ag-price-from">From</span> <span class="ag-price-main">${esc(money(o.from))}</span>` +
       (o.unit ? ` <span class="ag-price-unit">${esc(o.unit)}</span>` : "")
@@ -235,6 +236,8 @@ module.exports = function createBlocks({ site, services, portfolio, team, partne
         const inc = o.includes.map((t) => `<li>${icon("check")}<span>${esc(t)}</span></li>`).join("");
         return `
           <article class="ag-offer reveal" id="${esc(o.id)}">
+            ${o.photo ? `<div class="ag-offer-media"><span class="ag-offer-fallback" aria-hidden="true">${icon(o.icon)}</span><img src="${esc(o.photo)}" alt="" width="900" height="560" loading="lazy" decoding="async" data-ext-img /></div>` : ""}
+            <div class="ag-offer-body">
             <div class="ag-offer-head">
               <span class="ag-ico ag-ico-sm">${icon(o.icon)}</span>
               <h3 class="ag-offer-name">${esc(o.name)}</h3>
@@ -245,6 +248,7 @@ module.exports = function createBlocks({ site, services, portfolio, team, partne
               <div class="ag-price">${priceHtml(o)}</div>
               ${o.note ? `<p class="ag-price-note">${esc(o.note)}</p>` : ""}
               ${waLink(wa(offerMessage(s, o)), "Request this on WhatsApp", "ag-btn ag-btn-wa ag-btn-block")}
+            </div>
             </div>
           </article>`;
       })

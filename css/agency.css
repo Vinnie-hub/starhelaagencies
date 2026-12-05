@@ -338,8 +338,7 @@ html:not(.js) .reveal {
 .ag-offer {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 26px;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r);
@@ -348,6 +347,45 @@ html:not(.js) .reveal {
 }
 .ag-offer:nth-child(odd):last-child {
   grid-column: 1 / -1;
+}
+.ag-offer-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+}
+/* photo area: online picture over a brand panel, so a missing picture still looks intentional */
+.ag-offer-media {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--brand-dk), var(--brand));
+  border-bottom: 1px solid var(--border);
+}
+.ag-offer-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.ag-offer:hover .ag-offer-media img { transform: scale(1.03); }
+.ag-offer-media.is-failed img { display: none; }
+.ag-offer-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.85);
+}
+.ag-offer-fallback .icon { width: 44px; height: 44px; }
+.ag-offer:nth-child(odd):last-child .ag-offer-media { aspect-ratio: 16 / 5; }
+@media (max-width: 760px) {
+  .ag-offer-grid { grid-template-columns: 1fr; }
+  .ag-offer-media, .ag-offer:nth-child(odd):last-child .ag-offer-media { aspect-ratio: 16 / 9; }
+  .ag-offer-body { padding: 22px; }
 }
 .ag-offer-head {
   display: flex;
@@ -837,7 +875,7 @@ a.ag-contact-card:hover {
   right: 20px;
 }
 .mbn-wa {
-  color: #34d399;
+  color: var(--gold-hi);
 }
 @media (max-width: 768px) {
   .float-wa-wrap {
@@ -868,7 +906,6 @@ a.ag-contact-card:hover {
     grid-template-columns: 1fr;
   }
   .ag-svc,
-  .ag-offer,
   .ag-check {
     padding: 20px;
   }

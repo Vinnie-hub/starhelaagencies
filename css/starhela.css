@@ -130,7 +130,7 @@ p { color: var(--txt-2); line-height: 1.7; }
 .mbn-item { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 8px; border-radius: 10px; color: var(--dark-txt-3); font-size: 0.68rem; font-weight: 600; transition: color var(--t), background var(--t); flex: 1; max-width: 76px; cursor: pointer; border: none; background: none; font-family: var(--font-body); }
 .mbn-item svg { width: 22px; height: 22px; flex-shrink: 0; }
 .mbn-item:hover, .mbn-item.active { color: #fff; }
-.mbn-wa { color: #34d399; }
+.mbn-wa { color: var(--gold-hi); }
 
 /* ── reveal: a short, quiet fade ───────── */
 .reveal { opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease, transform 0.5s ease; }
