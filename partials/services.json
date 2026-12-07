@@ -4,7 +4,7 @@
     "PRICES: shown (`showPrices` is true). Each offer has `from` (KSh), `unit` and a short `note`. Use `from: 0` to show Free, or `from: null` to show Custom quote.",
     "Offers listed under a service appear as cards on that service page and in the contact form's service list.",
     "IMAGES: each service has an \"image\" name that matches a picture in partials/images.json (made by `npm run images` from /assets-src). Change the name to use a different picture.",
-    "PHOTOS: each offer has a `photo` web address (online placeholder pictures). Replace the address with your own image link or file later, then run `npm run build`. If a picture fails to load, a coloured panel with the service icon is shown instead."
+    "PHOTOS: each offer has a `photo` web address (now your own pictures in /assets/offers). Replace the file or the path later, then run `npm run build`. If a picture fails to load, a coloured panel with the service icon is shown instead."
   ],
   "currency": "KSh",
   "showPrices": true,
@@ -107,10 +107,10 @@
             "Mobile-friendly, fast-loading pages",
             "Contact form and WhatsApp button"
           ],
-          "from": 8000,
+          "from": 4000,
           "unit": "one-time",
           "note": "Typical 3–5 page site. Domain and hosting are paid separately, at cost.",
-          "photo": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/portfolio-websites.webp"
         },
         {
           "id": "web-applications",
@@ -122,10 +122,10 @@
             "Clear dashboards and reports",
             "Built to grow with your needs"
           ],
-          "from": 35000,
+          "from": 17500,
           "unit": "one-time",
           "note": "Final price depends on the features and user roles you need.",
-          "photo": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/web-applications.webp"
         },
         {
           "id": "ecommerce",
@@ -137,10 +137,10 @@
             "Mobile-first checkout experience",
             "Order notifications to you"
           ],
-          "from": 25000,
+          "from": 12500,
           "unit": "one-time",
           "note": "Includes product setup. Payment gateway fees are charged by the provider.",
-          "photo": "https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/ecommerce.webp"
         },
         {
           "id": "landing-registration",
@@ -152,10 +152,10 @@
             "Registration or enquiry forms",
             "Easy export of submissions"
           ],
-          "from": 5000,
+          "from": 2500,
           "unit": "one-time",
           "note": "One focused page with a form that sends submissions to you.",
-          "photo": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/landing-registration.webp"
         },
         {
           "id": "domain-hosting",
@@ -167,10 +167,10 @@
             "Hosting setup and deployment",
             "Business email guidance"
           ],
-          "from": 2000,
+          "from": 1000,
           "unit": "setup fee",
           "note": "Domain and hosting fees go to the provider at cost.",
-          "photo": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/domain-hosting.webp"
         },
         {
           "id": "redesign-optimisation",
@@ -182,10 +182,10 @@
             "Speed and image optimisation",
             "Cleaner navigation and content layout"
           ],
-          "from": 6000,
+          "from": 3000,
           "unit": "one-time",
           "note": "Depends on the size of the existing site.",
-          "photo": "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/redesign-optimisation.webp"
         },
         {
           "id": "database-integration",
@@ -197,10 +197,10 @@
             "Secure connection to your site or app",
             "Forms and records that save reliably"
           ],
-          "from": 8000,
+          "from": 4000,
           "unit": "one-time",
           "note": "Depends on how many tables and forms are connected.",
-          "photo": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/database-integration.webp"
         }
       ],
       "faq": [
@@ -237,10 +237,10 @@
             "Broken link and form checks",
             "Monthly or on-request support"
           ],
-          "from": 2500,
+          "from": 1250,
           "unit": "per month",
           "note": "Covers routine checks, small edits and updates.",
-          "photo": "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/website-maintenance.webp"
         },
         {
           "id": "security-backups",
@@ -252,10 +252,10 @@
             "Scheduled backups",
             "Restore help if something goes wrong"
           ],
-          "from": 2000,
+          "from": 1000,
           "unit": "per month",
           "note": "Scheduled backups, malware scans and security checks.",
-          "photo": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/security-backups.webp"
         },
         {
           "id": "bug-fixing",
@@ -267,10 +267,10 @@
             "Clear explanation of the cause",
             "Fix tested before handover"
           ],
-          "from": 1500,
+          "from": 750,
           "unit": "per issue",
           "note": "Larger problems are quoted after a quick look.",
-          "photo": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/bug-fixing.webp"
         },
         {
           "id": "database-management",
@@ -282,10 +282,10 @@
             "Exports and imports",
             "Performance and structure improvements"
           ],
-          "from": 3000,
+          "from": 1500,
           "unit": "per month",
           "note": "Backups, clean-up and performance checks.",
-          "photo": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/database-management.webp"
         },
         {
           "id": "website-updates",
@@ -297,10 +297,10 @@
             "New pages and sections",
             "Feature additions"
           ],
-          "from": 1000,
+          "from": 500,
           "unit": "per update",
           "note": "Text, image and page changes. Bundles of updates cost less.",
-          "photo": "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/website-updates.webp"
         },
         {
           "id": "remote-assistance",
@@ -312,10 +312,10 @@
             "Screen-sharing help where needed",
             "Guidance you can follow yourself"
           ],
-          "from": 1000,
+          "from": 500,
           "unit": "per hour",
           "note": "Screen-sharing help over WhatsApp or video call.",
-          "photo": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/remote-assistance.webp"
         }
       ],
       "faq": [
@@ -352,10 +352,10 @@
             "Layouts built for clear reading",
             "Edits until you are happy"
           ],
-          "from": 800,
+          "from": 400,
           "unit": "per design",
           "note": "Includes two rounds of changes. Printing is not included.",
-          "photo": "https://images.unsplash.com/photo-1561070791-2526d30994b8?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/posters-banners-flyers.webp"
         },
         {
           "id": "logo-branding",
@@ -367,10 +367,10 @@
             "Colours and fonts that fit your brand",
             "Files for print and online use"
           ],
-          "from": 3000,
+          "from": 1500,
           "unit": "one-time",
           "note": "Includes concepts, changes and final files for print and web.",
-          "photo": "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/logo-branding.webp"
         },
         {
           "id": "invitations-promo",
@@ -382,10 +382,10 @@
             "Matching designs across items",
             "Quick turnaround options"
           ],
-          "from": 800,
+          "from": 400,
           "unit": "per design",
           "note": "Wedding, event and promotional designs. Printing not included.",
-          "photo": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/invitations-promo.webp"
         },
         {
           "id": "business-cards",
@@ -397,10 +397,10 @@
             "Print-ready files",
             "Matching your logo and colours"
           ],
-          "from": 1000,
+          "from": 500,
           "unit": "per design",
           "note": "Front and back, print-ready. Printing not included.",
-          "photo": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/business-cards.webp"
         },
         {
           "id": "social-graphics",
@@ -412,10 +412,10 @@
             "Templates you can reuse",
             "Consistent look across platforms"
           ],
-          "from": 400,
+          "from": 200,
           "unit": "per graphic",
           "note": "Cheaper in monthly packs of 8 or more.",
-          "photo": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/social-graphics.webp"
         },
         {
           "id": "brand-identity",
@@ -427,10 +427,10 @@
             "Typography and style guidance",
             "Applications such as cards and social media"
           ],
-          "from": 10000,
+          "from": 5000,
           "unit": "one-time",
           "note": "Logo, colours, fonts and a simple brand guide.",
-          "photo": "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/brand-identity.webp"
         }
       ],
       "faq": [
@@ -467,10 +467,10 @@
             "Regular posting",
             "Replies and community care"
           ],
-          "from": 5000,
+          "from": 2500,
           "unit": "per month",
           "note": "Management fee. Advertising budget is paid separately.",
-          "photo": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/page-management.webp"
         },
         {
           "id": "content-scheduling",
@@ -482,10 +482,10 @@
             "Graphics and captions",
             "Scheduled posting"
           ],
-          "from": 4000,
+          "from": 2000,
           "unit": "per month",
           "note": "A planned monthly calendar of posts, designed and scheduled.",
-          "photo": "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/content-scheduling.webp"
         },
         {
           "id": "business-promotion",
@@ -497,10 +497,10 @@
             "Offer and announcement posts",
             "Shareable campaign materials"
           ],
-          "from": 3000,
+          "from": 1500,
           "unit": "per campaign",
           "note": "Management fee. Advertising budget is paid separately.",
-          "photo": "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/business-promotion.webp"
         },
         {
           "id": "growth-strategies",
@@ -512,10 +512,10 @@
             "Content and posting strategy",
             "Simple progress tracking"
           ],
-          "from": 3500,
+          "from": 1750,
           "unit": "one-time",
           "note": "A written plan for your pages, with clear next steps.",
-          "photo": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/growth-strategies.webp"
         },
         {
           "id": "digital-advertising",
@@ -527,10 +527,10 @@
             "Ad creatives and copy",
             "Reporting on results"
           ],
-          "from": 4000,
+          "from": 2000,
           "unit": "per campaign",
           "note": "Management fee. You pay the ad budget directly to the platform.",
-          "photo": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/digital-advertising.webp"
         },
         {
           "id": "audience-engagement",
@@ -542,10 +542,10 @@
             "Community interaction",
             "Ideas to keep your audience coming back"
           ],
-          "from": 3500,
+          "from": 1750,
           "unit": "per month",
           "note": "Replies, community care and steady audience growth.",
-          "photo": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/audience-engagement.webp"
         }
       ],
       "faq": [
@@ -582,10 +582,10 @@
             "Titles, descriptions and headings",
             "Content improvement advice"
           ],
-          "from": 6000,
+          "from": 3000,
           "unit": "per month",
           "note": "Monthly improvements and a short progress report.",
-          "photo": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/seo.webp"
         },
         {
           "id": "google-indexing",
@@ -597,10 +597,10 @@
             "Indexing checks and requests",
             "Fixing crawl problems"
           ],
-          "from": 2500,
+          "from": 1250,
           "unit": "one-time",
           "note": "Sitemap, indexing requests and checks.",
-          "photo": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/google-indexing.webp"
         },
         {
           "id": "google-business",
@@ -612,10 +612,10 @@
             "Complete, accurate business details",
             "Photos, services and posts guidance"
           ],
-          "from": 3000,
+          "from": 1500,
           "unit": "one-time",
           "note": "Profile setup, categories, photos and first posts.",
-          "photo": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/google-business.webp"
         },
         {
           "id": "performance",
@@ -627,10 +627,10 @@
             "Speed testing before and after",
             "Mobile experience improvements"
           ],
-          "from": 4000,
+          "from": 2000,
           "unit": "one-time",
           "note": "Speed tests, image optimisation and fixes.",
-          "photo": "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/performance.webp"
         },
         {
           "id": "local-seo",
@@ -642,10 +642,10 @@
             "Consistent business listings",
             "Reviews guidance"
           ],
-          "from": 4000,
+          "from": 2000,
           "unit": "per month",
           "note": "Helps nearby customers find you on Google and Maps.",
-          "photo": "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/local-seo.webp"
         },
         {
           "id": "audits",
@@ -657,10 +657,10 @@
             "Prioritised recommendations",
             "Help carrying them out"
           ],
-          "from": 3500,
+          "from": 1750,
           "unit": "one-time",
           "note": "A written report with a prioritised fix list.",
-          "photo": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/audits.webp"
         },
         {
           "id": "search-console-analytics",
@@ -672,10 +672,10 @@
             "Tracking configured correctly",
             "A simple guide to reading your data"
           ],
-          "from": 2000,
+          "from": 1000,
           "unit": "one-time",
           "note": "Search Console and Analytics connected and checked.",
-          "photo": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/search-console-analytics.webp"
         }
       ],
       "faq": [
@@ -712,10 +712,10 @@
             "Guided practice projects",
             "Questions answered along the way"
           ],
-          "from": 1000,
+          "from": 500,
           "unit": "per session",
           "note": "One-hour guided session. Beginners can also join the free mentorship.",
-          "photo": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/web-dev-training.webp"
         },
         {
           "id": "online-business",
@@ -727,10 +727,10 @@
             "Setting up your online presence",
             "Finding your first customers"
           ],
-          "from": 1000,
+          "from": 500,
           "unit": "per session",
           "note": "One-hour planning session.",
-          "photo": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/online-business.webp"
         },
         {
           "id": "skills-mentorship",
@@ -742,10 +742,10 @@
             "Regular check-ins",
             "Feedback on your work"
           ],
-          "from": 2000,
+          "from": 1000,
           "unit": "per month",
           "note": "One-to-one mentorship with regular check-ins.",
-          "photo": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/skills-mentorship.webp"
         },
         {
           "id": "legit-earning",
@@ -760,7 +760,7 @@
           "from": 0,
           "unit": "",
           "note": "Free guidance. The scam checklist and resource list are free too.",
-          "photo": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/legit-earning.webp"
         },
         {
           "id": "entrepreneurship",
@@ -772,10 +772,10 @@
             "Tools and workflow advice",
             "Ongoing support as you grow"
           ],
-          "from": 3000,
+          "from": 1500,
           "unit": "per month",
           "note": "Ongoing one-to-one support as you build.",
-          "photo": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=75"
+          "photo": "/assets/offers/entrepreneurship.webp"
         }
       ],
       "checklist": {

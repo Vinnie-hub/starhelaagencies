@@ -37,7 +37,7 @@
 
 "use strict";
 
-module.exports = function createBlocks({ site, services, portfolio, team, partners, images }) {
+module.exports = function createBlocks({ site, services, portfolio, team, partners, images, testimonials }) {
   /* ── helpers ─────────────────────────────────────── */
   const esc = (v) =>
     String(v == null ? "" : v)
@@ -322,13 +322,11 @@ module.exports = function createBlocks({ site, services, portfolio, team, partne
   };
 
   /* Portfolio cards.
-     "image" can be: a picture name from partials/images.json, a /assets/... path, an Unsplash photo URL
-     (resized to 16:10 and compressed through Unsplash's own image service), or an old Cloudinary URL. */
+     "image" can be: a picture name from partials/images.json, a /assets/... path, or an old Cloudinary URL. */
   const cld = (url, w) =>
     /res\.cloudinary\.com\/[^/]+\/image\/upload\/(?!.*(f_auto|q_auto))/.test(url)
       ? url.replace("/image/upload/", `/image/upload/f_auto,q_auto,c_limit,w_${w}/`)
       : url;
-  const unsplash = (url, w) => `${url.split("?")[0]}?auto=format&fit=crop&crop=entropy&q=70&w=${w}&h=${Math.round(w * 0.625)}`;
   const projectImg = (p) => {
     const alt = `Screenshot of ${esc(p.title)}`;
     const sizes = "(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 380px";
@@ -338,26 +336,25 @@ module.exports = function createBlocks({ site, services, portfolio, team, partne
       const srcset = m.widths.map((w) => `/assets/${p.image}-${w}.webp ${w}w`).join(", ");
       return `<img ${common} src="/assets/${p.image}-${m.widths[m.widths.length - 1]}.webp" srcset="${srcset}" sizes="${sizes}" />`;
     }
-    if (/^https:\/\/images\.unsplash\.com\//.test(p.image)) {
-      return `<img ${common} src="${esc(unsplash(p.image, 800))}" srcset="${esc(unsplash(p.image, 480))} 480w, ${esc(unsplash(p.image, 800))} 800w, ${esc(unsplash(p.image, 1200))} 1200w" sizes="${sizes}" />`;
-    }
     return `<img ${common} src="${esc(cld(p.image, 800))}" srcset="${esc(cld(p.image, 480))} 480w, ${esc(cld(p.image, 800))} 800w, ${esc(cld(p.image, 1200))} 1200w" sizes="${sizes}" />`;
   };
   function projectCard(p) {
-    // the placeholder always sits behind the picture, so a missing or blocked image falls back to it
-    const ph = `<div class="ag-proj-ph" aria-hidden="true"><span class="ag-proj-dots"><i></i><i></i><i></i></span><span class="ag-proj-initial">${esc(p.title.trim().charAt(0))}</span></div>`;
-    const media = ph + (p.image ? projectImg(p) : "");
+    const ph = `<div class="ag-proj-ph" aria-hidden="true"><span class="ag-proj-initial">${esc(p.title.trim().charAt(0))}</span></div>`;
+    let media;
+    if (p.image) media = ph + projectImg(p);
+    else if (p.preview && p.url)
+      media = `<div class="ag-browser" aria-hidden="false"><div class="ag-browser-bar"><span class="ag-proj-dots"><i></i><i></i><i></i></span><span class="ag-browser-pill">${esc(p.title)}</span></div><div class="ag-browser-view" data-preview><iframe data-src="${esc(p.url)}" title="Live preview of ${esc(p.title)}" tabindex="-1" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin" width="1280" height="800"></iframe><div class="ag-browser-load">${ph}</div></div></div>`;
+    else
+      media = `<div class="ag-case"><span class="ag-case-ico">${icon("laptop")}</span><strong>Case study</strong><span>Available on request</span></div>`;
     const tags = (p.tags || []).map((t) => `<li>${esc(t)}</li>`).join("");
     const det = (p.details || []).map((d) => `<li>${icon("check")}<span>${esc(d)}</span></li>`).join("");
-    const link = p.url
-      ? `<a class="ag-btn ag-btn-ghost-dark ag-btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener">${icon("arrow-right")}Visit live site</a>`
-      : p.note
-        ? `<p class="ag-proj-note">${esc(p.note)}</p>`
-        : "";
-    const flag = p.sample ? `<span class="ag-proj-flag">Sample project</span>` : "";
+    // live-site links are deliberately never shown; visitors ask for a case study instead
+    const link = p.note
+      ? `<p class="ag-proj-note">${esc(p.note)}</p>`
+      : `<a class="ag-btn ag-btn-ghost-dark ag-btn-sm" href="${esc(wa("Hello Starhela Agencies, I would like to see the case study for " + p.title + "."))}" target="_blank" rel="noopener" data-wa>${icon("whatsapp")}Request case study</a>`;
     return `
           <article class="ag-proj reveal" id="${esc(p.slug)}">
-            <div class="ag-proj-media">${flag}${media}</div>
+            <div class="ag-proj-media">${media}</div>
             <div class="ag-proj-body">
               <p class="ag-proj-meta">${esc(p.category)}${p.year ? ` · ${esc(p.year)}` : ""}</p>
               <h3 class="ag-proj-title">${esc(p.title)}</h3>
@@ -386,6 +383,26 @@ module.exports = function createBlocks({ site, services, portfolio, team, partne
             </div>
           </article>`;
     return `<div class="ag-proj-grid${limit ? " ag-proj-grid-3" : ""}">${list.map(projectCard).join("")}${ctaCard}\n        </div>\n`;
+  };
+
+  /* Testimonials (partials/testimonials.json) */
+  blocks["testimonials"] = () => {
+    const initials = (n) => n.split(/\s+/).map((w) => w.charAt(0)).join("").slice(0, 2).toUpperCase();
+    const cards = testimonials.items
+      .map(
+        (t) => `
+          <figure class="ag-testi reveal">
+            <span class="ag-testi-mark" aria-hidden="true">&ldquo;</span>
+            <div class="ag-stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote class="ag-testi-q"><p>${esc(t.quote)}</p></blockquote>
+            <figcaption class="ag-testi-who">
+              <span class="ag-testi-av" aria-hidden="true">${esc(initials(t.name))}</span>
+              <span><strong>${esc(t.name)}</strong><span>${esc(t.company)}</span></span>
+            </figcaption>
+          </figure>`,
+      )
+      .join("");
+    return `<div class="ag-testi-grid">${cards}\n        </div>\n`;
   };
 
   /* Contact form: service select options */
@@ -446,10 +463,10 @@ module.exports = function createBlocks({ site, services, portfolio, team, partne
   blocks["contact-form"] = () => {
     const budgets = [
       "Not sure yet",
-      `Under ${money(5000)}`,
-      `${money(5000)} to ${money(20000)}`,
-      `${money(20000)} to ${money(50000)}`,
-      `Over ${money(50000)}`,
+      `Under ${money(2500)}`,
+      `${money(2500)} to ${money(10000)}`,
+      `${money(10000)} to ${money(25000)}`,
+      `Over ${money(25000)}`,
     ];
     return `<form class="ag-form" id="requestForm" action="${esc(site.whatsapp)}" method="get" target="_blank" data-email="${esc(site.email)}">
             <h2>Request a service</h2>

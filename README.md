@@ -124,7 +124,7 @@ npm run build      # writes srcset, width, height and alt text into every page
 - To replace a picture, put the new original in `assets-src/` with the same file name, then run both commands.
 - To add one, add a line to the `IMAGES` list in `scripts/images.js`. Sizes and alt text are saved in `partials/images.json`.
 - Each service picks its photo with `"image"` in `partials/services.json`.
-- Portfolio `image` can be a picture name, an Unsplash link or any image URL. A placeholder shows if it fails to load.
+- Portfolio `image` can be a picture name or any image URL. A placeholder shows if it fails to load.
 - Fonts are self-hosted in `fonts/` (no Google Fonts requests). Hero images load at high priority; everything else is lazy-loaded.
 - Logo, favicon, PWA icons and the share image (`og-default.jpg`) are produced by the same script.
 
@@ -132,3 +132,10 @@ npm run build      # writes srcset, width, height and alt text into every page
 
 Page headers use the pictures as CSS backgrounds (`background-size: cover`) with a gradient that fades into the solid brand colour, so headings stay readable. `npm run images` also writes `assets/hero-<slug>-<width>.webp` and `css/heroes.css`; edit the `HEROES` list in `scripts/images.js` to change a picture's position (`pos`) or how much of the header it fills (`span`). Contact keeps its small portrait because the original is only 235px wide. For the sharpest result, replace originals in `assets-src/` with larger files (1600px+ wide) and re-run the two commands.
 Design tokens (colours, radii, shadows, container width) live at the top of `css/starhela.css`.
+
+
+## Testimonials and portfolio previews
+
+- Testimonials live in `partials/testimonials.json` (shown on the home page). Edit, then run `npm run build`.
+- Portfolio projects live in `partials/portfolio.json`. A project with `"preview": true` and a `url` shows a live preview window (the web address is never printed). Set `"preview": false` to show "Case study available on request" instead, for example if a site refuses to load inside a frame.
+- Put each project's real technology stack in its `tags` list.

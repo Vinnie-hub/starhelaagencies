@@ -42,11 +42,12 @@ const servicesData = readJson("services.json");
 const portfolioData = readJson("portfolio.json");
 const teamData = readJson("team.json");
 const partnersData = readJson("partners.json");
+const testimonialsData = readJson("testimonials.json");
 const imagesData = readJson("images.json"); // written by `npm run images`
 site.year = String(new Date().getFullYear());
 site.services = servicesData.services; // header and footer loop over this
 const waUrl = (text) => `${site.whatsapp}?text=${encodeURIComponent(text)}`;
-const BLOCKS = require("./blocks")({ site, services: servicesData, portfolio: portfolioData, team: teamData, partners: partnersData, images: imagesData });
+const BLOCKS = require("./blocks")({ site, services: servicesData, portfolio: portfolioData, team: teamData, partners: partnersData, images: imagesData, testimonials: testimonialsData });
 
 if (servicesData.showPrices && !servicesData.pricesReviewed) {
   console.warn(

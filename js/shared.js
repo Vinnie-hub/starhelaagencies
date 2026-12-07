@@ -291,3 +291,56 @@ document.addEventListener(
   },
   true,
 );
+
+/* ── Portfolio live previews: load each preview only when it nears the screen, and scale the 1280px page to fit its card ── */
+(function () {
+  "use strict";
+  var views = Array.prototype.slice.call(document.querySelectorAll("[data-preview]"));
+  if (!views.length) return;
+
+  function fit(view) {
+    var frame = view.querySelector("iframe");
+    if (frame && view.clientWidth) frame.style.transform = "scale(" + view.clientWidth / 1280 + ")";
+  }
+  function load(view) {
+    var frame = view.querySelector("iframe");
+    if (!frame || frame.getAttribute("src")) return;
+    fit(view);
+    frame.addEventListener("load", function () {
+      view.classList.add("is-loaded");
+    });
+    frame.setAttribute("src", frame.getAttribute("data-src"));
+  }
+
+  if ("ResizeObserver" in window) {
+    var ro = new ResizeObserver(function (entries) {
+      entries.forEach(function (e) {
+        fit(e.target);
+      });
+    });
+    views.forEach(function (v) {
+      ro.observe(v);
+    });
+  } else {
+    window.addEventListener("resize", function () {
+      views.forEach(fit);
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            load(e.target);
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { rootMargin: "300px 0px" },
+    );
+    views.forEach(function (v) {
+      io.observe(v);
+    });
+  } else views.forEach(load);
+})();

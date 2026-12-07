@@ -1,201 +1,213 @@
 {
   "_readme": [
     "HOW TO ADD OR EDIT A PROJECT: change an object inside `projects`, then run `npm run build` and commit.",
-    "Fields: slug (unique, lowercase), title, category (e.g. 'Website', 'Web app', 'Branding'), year, summary (1-2 sentences), details (3-5 short bullets), tags (technologies), url (live link, optional), image (screenshot URL, optional), note (small line instead of a link, optional), featured (true shows it on the home page), sample (true).",
-    "SAMPLES: projects with \"sample\": true show a 'Sample project' label. When you replace one with a real client project, add the real title, description, url and image, and delete the `sample` line (or set it to false) so the label disappears.",
-    "IMAGES: `image` can be (1) a picture name made with `npm run images` (put the original in /assets-src and add it to scripts/images.js), (2) an Unsplash photo link, or (3) a link to any other image. Use a 16:10 picture (for example 1200x750). The sample projects use Unsplash photos for now: replace them with real screenshots when the work is done. If a picture cannot load, a neutral placeholder is shown instead.",
-    "ORDER: projects appear in the order listed here."
+    "Fields: slug (unique), title, category, summary, details (bullets), tags (put your real stack here, e.g. React, Next.js, Supabase), url (used only for the preview window; no link to the live site is ever shown, visitors get a 'Request case study' WhatsApp button), preview (true shows a live preview window of the url; false or missing shows 'Case study available on request'), image (optional local screenshot name from `npm run images`), note, featured (true shows it on the home page).",
+    "DOMAIN NAMES are hidden: the card shows only the project name. If a site refuses to load inside the preview window, set \"preview\": false for that project."
   ],
   "projects": [
     {
       "slug": "starhela-agencies",
-      "title": "Starhela Agencies website",
-      "category": "Website",
-      "year": "2026",
-      "summary": "This website: a fast, mobile-first agency site where services are edited from one data file and turned into SEO-ready pages automatically.",
+      "title": "Starhela Agencies",
+      "category": "Agency website",
+      "summary": "Our own home on the web: a clear, fast site that shows all six services, honest prices and a one-tap WhatsApp enquiry, so visitors go from curious to contacting us in seconds.",
       "details": [
-        "Plain HTML, CSS and JavaScript with no heavy framework, for quick loading",
-        "Service pages and portfolio generated from simple JSON files",
-        "Structured data, sitemap and social sharing cards generated automatically",
-        "Installable as an app (PWA) and deployed on Vercel from GitHub"
+        "Visitors see exactly what we offer and what it costs before they ask",
+        "One tap opens WhatsApp, so enquiries arrive where clients already are",
+        "Loads quickly on mobile data, so no visitor is lost waiting",
+        "Found on Google, and installable on a phone like an app"
       ],
       "tags": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "SEO",
-        "PWA",
+        "Structured data (JSON-LD)",
+        "Progressive Web App",
+        "Node.js",
         "Vercel"
       ],
-      "url": "",
       "image": "project-starhela",
+      "url": "",
       "note": "You are viewing this project right now.",
       "featured": true
     },
     {
-      "slug": "sample-business-website",
-      "title": "Professional business website",
-      "category": "Website",
-      "year": "2026",
-      "summary": "A clean, mobile-first company website with services, about, gallery and a WhatsApp enquiry button.",
+      "slug": "masoso-marketplace",
+      "title": "Masoso Marketplace",
+      "category": "Marketplace platform",
+      "summary": "Kenya's student and community marketplace. Buyers search once, compare every seller's price, rating and delivery option, and choose who to buy from, while sellers gain a ready audience.",
       "details": [
-        "Home, services, about and contact pages",
-        "Fast loading on mobile data",
-        "WhatsApp and contact form enquiries",
-        "Basic SEO: titles, descriptions and sitemap"
+        "Buyers save money by comparing sellers side by side",
+        "Sellers get a simple dashboard to list products and services and reach more customers",
+        "Payments are held safely until the buyer confirms delivery, which builds trust",
+        "Local services such as tutoring and repairs can be booked in one place"
       ],
       "tags": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "SEO"
-      ],
-      "url": "",
-      "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f",
-      "note": "",
-      "featured": true,
-      "sample": true
-    },
-    {
-      "slug": "sample-online-store",
-      "title": "Online shop with WhatsApp ordering",
-      "category": "Web app",
-      "year": "2026",
-      "summary": "A product catalogue with categories and a cart that sends the order straight to WhatsApp.",
-      "details": [
-        "Product catalogue with categories and search",
-        "Cart that sends the order to WhatsApp",
-        "Simple price and stock updates",
-        "Works smoothly on phones"
-      ],
-      "tags": [
-        "JavaScript",
-        "Responsive",
-        "WhatsApp",
+        "React",
+        "Supabase",
+        "M-Pesa Daraja API",
         "Vercel"
       ],
-      "url": "",
-      "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d",
-      "note": "",
-      "featured": true,
-      "sample": true
+      "url": "https://masoso-marketplace.vercel.app/",
+      "preview": true,
+      "featured": true
     },
     {
-      "slug": "sample-school-website",
-      "title": "School or organisation website",
-      "category": "Website",
-      "year": "2026",
-      "summary": "An information website for a school, church, NGO or club with news, events and contact details.",
+      "slug": "medawa",
+      "title": "Medawa",
+      "category": "Healthcare e-commerce",
+      "summary": "An online pharmacy and healthcare store that makes it easy for customers to find health products and order from their phone, with a calm, trustworthy look that suits a healthcare brand.",
       "details": [
-        "News and events pages",
-        "Downloadable forms and notices",
-        "Photo gallery",
-        "Easy-to-update content"
+        "Customers find and order products in a few taps",
+        "A reassuring design that builds confidence in a health business",
+        "Works smoothly on any phone, where most customers shop",
+        "Opens the door to sales beyond the shop counter"
       ],
       "tags": [
-        "HTML",
-        "CSS",
-        "Accessibility",
-        "SEO"
+        "Next.js",
+        "Supabase",
+        "M-Pesa Daraja API",
+        "Vercel"
       ],
-      "url": "",
-      "image": "https://images.unsplash.com/photo-1523240795612-9a054b0db644",
-      "note": "",
-      "featured": false,
-      "sample": true
+      "url": "https://medawa-app.vercel.app/",
+      "preview": true,
+      "featured": true
     },
     {
-      "slug": "sample-booking-app",
-      "title": "Appointment booking web app",
-      "category": "Web app",
-      "year": "2026",
-      "summary": "A booking tool where customers choose a service and time, and the business receives requests instantly.",
+      "slug": "smartcourse-kenya",
+      "title": "SmartCourse Kenya",
+      "category": "AI-powered education",
+      "summary": "An AI-powered guide that helps Kenyan students choose the right course for their grades and goals, turning a confusing decision into a clear plan.",
       "details": [
-        "Service and time selection",
-        "Booking confirmations by WhatsApp or email",
-        "Simple admin view for the business",
-        "Mobile-friendly interface"
+        "Students get tailored course suggestions in minutes",
+        "Takes the guesswork out of a life-changing decision",
+        "Simple enough for first-time visitors with no guidance",
+        "Positions the brand as a modern, trusted education helper"
       ],
       "tags": [
-        "JavaScript",
-        "Web app",
-        "Forms",
-        "Hosting"
+        "React",
+        "Claude API",
+        "Supabase",
+        "Vercel"
       ],
-      "url": "",
-      "image": "https://images.unsplash.com/photo-1506784983877-45594efa4cbe",
-      "note": "",
-      "featured": false,
-      "sample": true
+      "url": "https://smart-course-six.vercel.app/",
+      "preview": true
     },
     {
-      "slug": "sample-brand-identity",
-      "title": "Logo and brand identity kit",
-      "category": "Branding",
-      "year": "2026",
-      "summary": "A logo, colour palette and fonts, delivered as a simple brand kit for web, social media and print.",
+      "slug": "githaka-ranch",
+      "title": "Githaka Ranch",
+      "category": "Agribusiness website",
+      "summary": "A professional online home for a livestock ranch: healthy livestock, straight from the farm. Buyers see the quality of the ranch and can enquire with confidence.",
       "details": [
-        "Logo concepts and revisions",
-        "Colour palette and font choices",
-        "Logo files for web and print",
-        "Basic usage guide"
+        "Builds trust with livestock buyers before the first conversation",
+        "Shows the farm and its stock clearly, so serious buyers get in touch",
+        "Its own .co.ke address makes the business look established",
+        "Easy to find on Google when buyers search locally"
       ],
       "tags": [
-        "Logo",
-        "Branding",
-        "Print-ready"
+        "Next.js",
+        "Local SEO",
+        "Custom domain",
+        "Vercel"
       ],
-      "url": "",
-      "image": "https://images.unsplash.com/photo-1561070791-2526d30994b8",
-      "note": "",
-      "featured": false,
-      "sample": true
+      "url": "https://www.githaka-ranch.co.ke/",
+      "preview": true
     },
     {
-      "slug": "sample-social-campaign",
-      "title": "Social media campaign graphics",
-      "category": "Design",
-      "year": "2026",
-      "summary": "A set of consistent post, story and cover designs for a product launch across Facebook, Instagram and TikTok.",
+      "slug": "hotelrate",
+      "title": "HotelRate",
+      "category": "Review platform",
+      "summary": "A hotel review platform where travellers read honest ratings and share their own experiences before they book, and where hotels earn visibility through good service.",
       "details": [
-        "Post, story and cover designs",
-        "Consistent brand colours and fonts",
-        "Captions and hashtags",
-        "Sizes for each platform"
+        "Travellers compare hotels using real ratings and reviews",
+        "Good hotels get discovered and rewarded for great service",
+        "Easy to scan, so visitors find answers quickly",
+        "Comfortable to use on a phone while planning a trip"
       ],
       "tags": [
-        "Social media",
-        "Graphics",
-        "Content"
+        "React",
+        "Supabase",
+        "Review system",
+        "Vercel"
       ],
-      "url": "",
-      "image": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7",
-      "note": "",
-      "featured": false,
-      "sample": true
+      "url": "https://hotelrate-website.vercel.app/",
+      "preview": true
     },
     {
-      "slug": "sample-whatsapp-business",
-      "title": "WhatsApp Business setup and catalogue",
-      "category": "Marketing",
-      "year": "2026",
-      "summary": "A complete WhatsApp Business profile with a product catalogue and automated greeting, away and quick replies.",
+      "slug": "chat-dollar",
+      "title": "Chat Dollar",
+      "category": "Online earning platform",
+      "summary": "A sign-up focused website built around one clear promise: get paid to chat with lonely foreigners. It explains the offer simply and guides visitors to join.",
       "details": [
-        "Business profile and catalogue",
-        "Greeting, away and quick-reply messages",
-        "Customer labels",
-        "Short walkthrough for the owner"
+        "Visitors understand the offer within seconds",
+        "A clear step-by-step path from interest to sign-up",
+        "Designed for phone users, who make up most of the audience",
+        "Messaging written to turn visitors into members"
       ],
       "tags": [
-        "WhatsApp Business",
-        "Marketing",
-        "Setup"
+        "Next.js",
+        "Conversion tracking",
+        "WhatsApp integration",
+        "Vercel"
       ],
-      "url": "",
-      "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c",
-      "note": "",
-      "featured": false,
-      "sample": true
+      "url": "https://chat-dollar.vercel.app/",
+      "preview": true
+    },
+    {
+      "slug": "samson-financial",
+      "title": "Samson Financial Advisory",
+      "category": "Financial services website",
+      "summary": "A polished website for a Jubilee financial advisor that presents services and credibility clearly, so prospective clients feel confident booking a conversation.",
+      "details": [
+        "A professional look that earns the trust financial clients need",
+        "Services explained in plain language",
+        "A clear way for prospects to make contact",
+        "Quick and easy to read on any device"
+      ],
+      "tags": [
+        "Next.js",
+        "Lead capture",
+        "Google Analytics",
+        "Vercel"
+      ],
+      "url": "https://samsonfinancial.vercel.app/",
+      "preview": true
+    },
+    {
+      "slug": "vincent-masoso",
+      "title": "Vincent Masoso Portfolio",
+      "category": "Personal portfolio",
+      "summary": "A personal brand website that shows the work, skills and story behind a developer and digital entrepreneur, helping him win clients and grow online communities.",
+      "details": [
+        "One link that presents skills, work and services professionally",
+        "Makes it easy for clients to see results and get in touch",
+        "Looks great when shared on WhatsApp and social media",
+        "Helps the owner get found when people search his name"
+      ],
+      "tags": [
+        "Vanilla JavaScript",
+        "Open Graph",
+        "SEO",
+        "Vercel"
+      ],
+      "url": "https://vincentmasoso.vercel.app/",
+      "preview": true
+    },
+    {
+      "slug": "mariatu",
+      "title": "Mariatu Portfolio",
+      "category": "Personal portfolio",
+      "summary": "A welcoming personal portfolio that introduces the person behind the work and presents it clearly to visitors and prospective clients.",
+      "details": [
+        "A professional first impression in a single link",
+        "Work and story presented clearly and personally",
+        "Looks polished on phones, tablets and computers",
+        "Easy to share with employers, clients and friends"
+      ],
+      "tags": [
+        "Next.js",
+        "Framer Motion",
+        "SEO",
+        "Vercel"
+      ],
+      "url": "https://mariatu.vercel.app/",
+      "preview": true
     }
   ]
 }

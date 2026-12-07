@@ -5,7 +5,7 @@
  * automatically whenever a new version is deployed.
  */
 
-const CACHE_VERSION = "v13";
+const CACHE_VERSION = "v16";
 const PRECACHE = `starhela-precache-${CACHE_VERSION}`;
 const RUNTIME = `starhela-runtime-${CACHE_VERSION}`;
 
@@ -158,7 +158,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Cross-origin assets (Unsplash sample images, CDN libraries): try the
+  // Cross-origin assets (CDN libraries): try the
   // network, fall back to a runtime cache when offline.
   event.respondWith(
     fetch(request)

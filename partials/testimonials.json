@@ -1,0 +1,29 @@
+{
+  "_readme": [
+    "Edit testimonials here, then run `npm run build`."
+  ],
+  "heading": "First Impressions from Our Clients",
+  "intro": "We believe great results speak for themselves. Here's what our clients say about working with Starhela Agencies.",
+  "items": [
+    {
+      "name": "Daniel Clark",
+      "company": "HealthPlus",
+      "quote": "Starhela Agencies transformed our online presence with a professional website and creative digital solutions. Their innovative approach helped us reach more people and grow our brand. Highly recommended!"
+    },
+    {
+      "name": "Jessica Lee",
+      "company": "StyleFusion",
+      "quote": "Working with Starhela Agencies has been a great experience. Their social media management and digital marketing strategies helped improve our online engagement and increase our brand visibility."
+    },
+    {
+      "name": "Michael Thompson",
+      "company": "GreenGrocer",
+      "quote": "The team at Starhela Agencies did an excellent job improving our online visibility. Their website development and digital marketing expertise made a noticeable difference in how customers find and interact with our business."
+    },
+    {
+      "name": "Emily Clark",
+      "company": "FashionFlair",
+      "quote": "Choosing Starhela Agencies was one of the best decisions for our business. Their creative designs and digital marketing solutions helped us attract more customers and strengthen our online presence."
+    }
+  ]
+}
